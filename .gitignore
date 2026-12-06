@@ -3,3 +3,4 @@ models/*.onnx
 results/raw/
 __pycache__/
 *.pyc
+results_*.log

@@ -18,6 +18,7 @@ import numpy as np
 
 from src.serve.worker import worker_main
 
+MAX_ROWS = 64   # largest row count the exported tabular models accept
 BATCHABLE = {"logreg_tab", "lgbm_tab", "xgb_tab", "rf_pipe", "mlp", "cnn"}
 
 
@@ -372,9 +373,14 @@ class Engine:
                 reqs = [r]
                 if cfg.batch > 1 and r.model in BATCHABLE:
                     keep = collections.deque()
+                    rows = r.size
                     while self.queue and len(reqs) < cfg.batch:
                         q = self.queue.popleft()
-                        (reqs if q.model == r.model else keep).append(q)
+                        if q.model == r.model and rows + q.size <= MAX_ROWS:
+                            reqs.append(q)
+                            rows += q.size
+                        else:
+                            keep.append(q)
                     keep.extend(self.queue)
                     self.queue = keep
                 free = self.tokens
