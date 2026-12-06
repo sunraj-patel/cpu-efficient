@@ -22,7 +22,19 @@ ABLATE = [("slo", "slo", 0, {}), ("slo_nopred", "slo_nopred", 0, {}), ("slo_fifo
           ("fixed16", "fixed", 16, {})]
 
 
+COLAB = os.environ.get("CE_COLAB") == "1"   # small-machine mode: 1 worker core, rates x0.5
+
+
 def jobs(exp, reps):
+    out = _jobs(exp, reps)
+    if COLAB:
+        if exp == "E4":
+            return []   # core-count sensitivity needs more cores than a 2-vCPU VM has
+        out = [(e, l, p, 1, lim, o, dict(w, rate=w["rate"] * 0.5), r) for (e, l, p, c, lim, o, w, r) in out]
+    return out
+
+
+def _jobs(exp, reps):
     out = []
     if exp == "E1":      # throughput vs latency / load sweep, Poisson
         for rate in (400, 600, 800, 1000, 1300):
