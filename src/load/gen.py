@@ -1,0 +1,92 @@
+"""Reproducible workload generation (deterministic from a seed) and an open-loop client.
+
+Trace = list of (t_arrive_s, model, size, deadline_ms). Synthetic arrival processes:
+  poisson : exponential inter-arrivals at `rate`
+  mmpp    : 2-state Markov-modulated Poisson; mean rate = `rate`; `burst` = high/low rate ratio
+            (burst=1 reduces to Poisson). Mean sojourn `sojourn_s` in each state.
+Deadlines: mult * single-thread service time at that size (from profile), with a `tight_frac`
+fraction of requests getting `tight_mult` instead (two SLO classes).
+"""
+import asyncio
+import json
+import math
+import random
+import time
+
+import aiohttp
+import numpy as np
+
+
+def _size(model, manifest, rng):
+    m = manifest[model]
+    lo, hi = m["size_min"], m["size_max"]
+    # lognormal body, clipped: most requests small, a heavy tail of large inputs
+    mu = math.log(max(lo, 1) + (hi - lo) * 0.15)
+    v = int(round(rng.lognormvariate(mu, 0.8)))
+    return max(lo, min(hi, v))
+
+
+def interp(profile, model, size, t=1):
+    tab = profile[model][str(t)]
+    xs = sorted(int(k) for k in tab)
+    return float(np.interp(size, xs, [tab[str(x)] for x in xs]))
+
+
+def make_trace(duration_s, rate, mix, manifest, profile, seed=0, process="poisson", burst=1.0,
+               sojourn_s=2.0, mult=12.0, tight_mult=6.0, tight_frac=0.3, min_deadline_ms=8.0):
+    rng = random.Random(seed)
+    names = list(mix)
+    w = [mix[n] for n in names]
+    # state rates so the long-run mean equals `rate`
+    if process == "mmpp" and burst > 1:
+        lo = 2 * rate / (1 + burst)
+        hi = burst * lo
+        rates = [lo, hi]
+    else:
+        rates = [rate, rate]
+    state, t, until = 0, 0.0, rng.expovariate(1 / sojourn_s)
+    out = []
+    while True:
+        r = rates[state]
+        t += rng.expovariate(r)
+        while t > until:
+            # state switch happens at `until`; resample the residual under the new rate
+            state ^= 1
+            t = until + rng.expovariate(rates[state])
+            until += rng.expovariate(1 / sojourn_s)
+        if t >= duration_s:
+            break
+        m = rng.choices(names, w)[0]
+        s = _size(m, manifest, rng)
+        k = tight_mult if rng.random() < tight_frac else mult
+        dl = max(min_deadline_ms, k * interp(profile, m, s) * 1e3)
+        out.append((t, m, s, dl))
+    return out
+
+
+async def run_trace(url, trace, timeout_s=10.0, conc_limit=4000):
+    conn = aiohttp.TCPConnector(limit=conc_limit, force_close=False)
+    res = [None] * len(trace)
+    async with aiohttp.ClientSession(connector=conn, timeout=aiohttp.ClientTimeout(total=timeout_s)) as ses:
+        t0 = time.perf_counter()
+
+        async def one(i, item):
+            ta, m, s, dl = item
+            delay = t0 + ta - time.perf_counter()
+            if delay > 0:
+                await asyncio.sleep(delay)
+            ts = time.perf_counter()
+            try:
+                async with ses.post(url + "/infer", json={"model": m, "size": s, "deadline_ms": dl,
+                                                          "seed": i}) as r:
+                    await r.read()
+                    code = r.status
+            except asyncio.TimeoutError:
+                code = 0
+            except aiohttp.ClientError:
+                code = -1
+            te = time.perf_counter()
+            res[i] = (i, m, s, dl, ta, ts - t0, (te - ts) * 1e3, code, (ts - (t0 + ta)) * 1e3)
+
+        await asyncio.gather(*[one(i, it) for i, it in enumerate(trace)])
+    return res  # (id, model, size, deadline_ms, sched_t, send_t, latency_ms, code, send_lag_ms)

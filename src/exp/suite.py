@@ -1,0 +1,77 @@
+"""Experiment grids. Resumable: skips runs whose raw file exists.
+Usage: python -m src.exp.suite E1|E2|E3|E4 [--reps N]
+"""
+import argparse
+import glob
+import os
+import sys
+
+from src.exp.run import run_one
+
+HEAVY = {"logreg_tab": 1, "lgbm_tab": 1, "xgb_tab": 1, "rf_pipe": 1, "mlp": 1, "cnn": 4, "tiny_bert": 4}
+DUR = 12.0
+
+# (label tag, preset, limit, overrides)
+BASELINES = [("sync", "sync", 0, {}), ("fixed8", "fixed", 8, {}), ("fixed16", "fixed", 16, {}),
+             ("fixed32", "fixed", 32, {}), ("batch", "batch", 32, {}), ("rr", "rr", 0, {}),
+             ("ll", "ll", 0, {}), ("slo", "slo", 0, {})]
+ABLATE = [("slo", "slo", 0, {}), ("slo_nopred", "slo_nopred", 0, {}), ("slo_fifo", "slo_fifo", 0, {}),
+          ("slo_nothreads", "slo_nothreads", 0, {}), ("slo_noadm", "slo_noadm", 0, {}),
+          ("slo_noadapt", "slo_noadapt", 0, {}), ("slo_oracle", "slo_oracle", 0, {}),
+          ("slo_noise0.5", "slo", 0, {"pred_noise": 0.5}), ("slo_noise1.0", "slo", 0, {"pred_noise": 1.0}),
+          ("fixed16", "fixed", 16, {})]
+
+
+def jobs(exp, reps):
+    out = []
+    if exp == "E1":      # throughput vs latency / load sweep, Poisson
+        for rate in (400, 600, 800, 1000, 1300):
+            for lab, pol, lim, over in BASELINES:
+                for rep in range(reps):
+                    out.append((exp, lab, pol, 2, lim, over,
+                                dict(duration=DUR, rate=rate, mix=HEAVY, process="poisson", seed=11), rep))
+    elif exp == "E2":    # burstiness at fixed mean rate
+        for burst in (1, 2, 4, 8):
+            for lab, pol, lim, over in BASELINES:
+                for rep in range(reps):
+                    out.append((exp, lab, pol, 2, lim, over,
+                                dict(duration=DUR, rate=700, mix=HEAVY, process="mmpp", burst=burst, seed=22), rep))
+    elif exp == "E3":    # ablations under bursty heavy load
+        for lab, pol, lim, over in ABLATE:
+            for rep in range(reps):
+                out.append((exp, lab, pol, 2, lim, over,
+                            dict(duration=DUR, rate=800, mix=HEAVY, process="mmpp", burst=4, seed=33), rep))
+    elif exp == "E4":    # core-count sensitivity, rate scaled to ~0.9x capacity per core
+        for cores, rate in ((2, 800), (3, 1250), (4, 1700)):
+            for lab, pol, lim, over in BASELINES:
+                if lab in ("fixed8", "rr", "ll"):
+                    continue
+                for rep in range(reps):
+                    out.append((exp, lab, pol, cores, lim, over,
+                                dict(duration=DUR, rate=rate, mix=HEAVY, process="mmpp", burst=4, seed=44), rep))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("exp")
+    ap.add_argument("--reps", type=int, default=4)
+    a = ap.parse_args()
+    js = jobs(a.exp, a.reps)
+    # interleave repetitions so drift (thermal etc.) is spread across policies
+    js.sort(key=lambda j: (j[7], j[6]["rate"], j[6].get("burst", 1), j[1]))
+    for i, (exp, lab, pol, cores, lim, over, wl, rep) in enumerate(js):
+        outdir = f"results/raw/{exp}"
+        pat = f"{outdir}/{lab}_{pol}_L{lim}_r{wl['rate']:g}_b{wl.get('burst', 1):g}_c{cores}_rep{rep}.json"
+        if os.path.exists(pat):
+            continue
+        print(f"[{i + 1}/{len(js)}] {exp} {lab} rate={wl['rate']} burst={wl.get('burst', 1)} cores={cores} rep={rep}",
+              flush=True)
+        try:
+            run_one(pol, cores, lim, over, wl, rep, outdir, tag=f"{lab}_")
+        except Exception as e:  # keep the suite going; record the failure
+            print("FAILED", e, flush=True)
+
+
+if __name__ == "__main__":
+    main()
