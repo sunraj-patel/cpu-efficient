@@ -208,19 +208,19 @@ def tables(df):
     os.makedirs(f"{OUT}/tables", exist_ok=True)
     M = ["goodput_rps", "good_frac", "reject_frac", "late_frac", "p50_ms", "p95_ms", "p99_ms",
          "cpu_s_per_req", "req_per_cpu_s", "rss_mb_peak", "ctrl_us_per_req"]
-    for exp in ("E1", "E2", "E3", "E4"):
+    for exp in ("E1", "E2", "E3", "E4", "E5"):
         e = df[df.exp == exp]
         if e.empty:
             continue
-        keys = ["label"] + {"E1": ["rate"], "E2": ["burst"], "E3": [], "E4": ["cores", "rate"]}[exp]
+        keys = ["label"] + {"E1": ["rate"], "E2": ["burst"], "E3": [], "E4": ["cores", "rate"], "E5": ["rate", "burst"]}[exp]
         a = agg(e, keys, [m for m in M if m in e.columns])
         a.to_csv(f"{OUT}/tables/{exp}_main.csv", index=False)
     tests = []
-    for exp, by in (("E1", ["rate"]), ("E2", ["burst"]), ("E4", ["cores"])):
+    for exp, by in (("E1", ["rate"]), ("E2", ["burst"]), ("E4", ["cores"]), ("E5", ["rate", "burst"])):
         e = df[df.exp == exp]
         if e.empty:
             continue
-        for b in ("sync", "fixed16", "fixed32", "ll"):
+        for b in ("sync", "fixed8", "fixed16", "fixed32", "ll"):
             for m in ("good_frac", "goodput_rps", "p99_ms"):
                 t = paired_test(e, "slo", b, m, by)
                 t["exp"] = exp

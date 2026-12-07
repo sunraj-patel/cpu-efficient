@@ -61,6 +61,15 @@ def _jobs(exp, reps):
                 for rep in range(reps):
                     out.append((exp, lab, pol, cores, lim, over,
                                 dict(duration=DUR, rate=rate, mix=HEAVY, process="mmpp", burst=4, seed=44), rep))
+    elif exp == "E5":    # confirmatory (pre-specified): slo vs best static limit, fresh seeds, n=10
+        keep = ("sync", "fixed8", "fixed16", "slo")
+        for lab, pol, lim, over in BASELINES:
+            if lab not in keep:
+                continue
+            for rate, burst, proc in ((1000, 1, "poisson"), (700, 4, "mmpp")):
+                for rep in range(reps):
+                    out.append((exp, lab, pol, 2, lim, over,
+                                dict(duration=DUR, rate=rate, mix=HEAVY, process=proc, burst=burst, seed=55), rep))
     return out
 
 
