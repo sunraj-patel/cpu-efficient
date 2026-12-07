@@ -1,0 +1,134 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{crankshaw_2017}
+\citation{gujarati_2020}
+\citation{romero_2021}
+\citation{shen_2019}
+\citation{zhang_2023}
+\citation{li_2023}
+\citation{zhang_2019}
+\citation{gunasekaran_2022}
+\citation{yu_2022}
+\citation{nichols_2012}
+\citation{zhou_2018}
+\citation{cho_2020}
+\citation{maurer_2015}
+\citation{brakmo_1995}
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is not new.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{related-work}{{2}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Latency-aware model serving}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{latency-aware-model-serving}{{2.1}{2}{Latency-aware model serving}{subsection.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Overload control and admission}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{overload-control-and-admission}{{2.2}{2}{Overload control and admission}{subsection.2.2}{}}
+\citation{dean_2013}
+\citation{kaffes_2019}
+\citation{ousterhout_2019}
+\citation{fried_2020}
+\citation{demoulin_2021}
+\citation{qiu_2024}
+\citation{jin_2023}
+\citation{wu_2026}
+\citation{choi_2023}
+\citation{roca_2026}
+\citation{palaniappan_2026}
+\citation{nichols_2012,zhou_2018}
+\citation{qiu_2024,jin_2023}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Deadline-aware and tail-tolerant scheduling}{3}{subsection.2.3}\protected@file@percent }
+\newlabel{deadline-aware-and-tail-tolerant-scheduling}{{2.3}{3}{Deadline-aware and tail-tolerant scheduling}{subsection.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Size-aware scheduling and service-time prediction}{3}{subsection.2.4}\protected@file@percent }
+\newlabel{size-aware-scheduling-and-service-time-prediction}{{2.4}{3}{Size-aware scheduling and service-time prediction}{subsection.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}CPU inference and thread interference}{3}{subsection.2.5}\protected@file@percent }
+\newlabel{cpu-inference-and-thread-interference}{{2.5}{3}{CPU inference and thread interference}{subsection.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Positioning and what is not new}{3}{subsection.2.6}\protected@file@percent }
+\newlabel{positioning-and-what-is-not-new}{{2.6}{3}{Positioning and what is not new}{subsection.2.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Formulation}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Mechanism}{4}{section.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces System architecture. A single event loop holds the policy; $C$ worker processes execute ONNX Runtime sessions.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{4}{System architecture. A single event loop holds the policy; $C$ worker processes execute ONNX Runtime sessions}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Admission and control loop.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:ctrl}{{2}{5}{Admission and control loop}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Cost predictor}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Admission, ordering and dispatch}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Core-budgeted threads}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Complexity and overhead}{6}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Method}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Hardware and software}{6}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Models}{6}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Model zoo. Neural models use random weights, so only latency is meaningful; tree and linear models are trained on synthetic data. Speed-up is ratio of 1-thread to 4-thread latency at maximum size.}}{6}{table.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Workloads}{6}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Baselines}{7}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Experiments and statistics}{7}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{7}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Confirmatory comparison}{7}{subsection.6.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces E5 (10 paired repetitions, new seeds). SLO-met fraction counts rejected and expired requests as failures.}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:e5}{{2}{7}{E5 (10 paired repetitions, new seeds). SLO-met fraction counts rejected and expired requests as failures}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Load sweep and burstiness}{8}{subsection.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces E1: Poisson load sweep, 4 repetitions, 95\% CIs.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:load}{{3}{8}{E1: Poisson load sweep, 4 repetitions, 95\% CIs}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces E1 means over 4 repetitions (confidence intervals in the CSV tables).}}{8}{table.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces E2: burstiness sensitivity at 700 req/s mean, 5 repetitions.}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:burst}{{4}{9}{E2: burstiness sensitivity at 700 req/s mean, 5 repetitions}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Latency ECDF of served requests (burst $\times $4, repetition 0). The curve is normalised by offered requests, so it plateaus below 1 where requests were rejected.}}{9}{figure.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Ablations}{10}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:abl}{{6.3}{10}{Ablations}{subsection.6.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces E3 ablations (6 paired repetitions; smallest attainable $p$ is 0.031). Change is variant minus full mechanism.}}{10}{table.4}\protected@file@percent }
+\newlabel{tab:abl}{{4}{10}{E3 ablations (6 paired repetitions; smallest attainable $p$ is 0.031). Change is variant minus full mechanism}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces E3 ablation results with 95\% CIs.}}{10}{figure.6}\protected@file@percent }
+\newlabel{fig:abl}{{6}{10}{E3 ablation results with 95\% CIs}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Resources, efficiency and overhead}{11}{subsection.6.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces System CPU utilisation and server memory over time (burst $\times $4, repetition 0).}}{11}{figure.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Instrumentation and controller overhead, averaged over all runs.}}{11}{table.5}\protected@file@percent }
+\newlabel{tab:over}{{5}{11}{Instrumentation and controller overhead, averaged over all runs}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Core-count sensitivity}{11}{subsection.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{12}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Threats to Validity}{12}{section.8}\protected@file@percent }
+\newlabel{sec:threats}{{8}{12}{Threats to Validity}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{12}{section.9}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{refs}
+\bibcite{brakmo_1995}{{1}{1995}{{Brakmo and Peterson}}{{}}}
+\bibcite{cho_2020}{{2}{2020}{{Cho et~al.}}{{}}}
+\bibcite{choi_2023}{{3}{2023}{{Choi et~al.}}{{Choi, Kim, and Rhu}}}
+\bibcite{crankshaw_2017}{{4}{2017}{{Crankshaw et~al.}}{{Crankshaw, Wang, Zhou, Franklin, Gonzalez, and Stoica}}}
+\bibcite{dean_2013}{{5}{2013}{{Dean and Barroso}}{{}}}
+\bibcite{demoulin_2021}{{6}{2021}{{Demoulin et~al.}}{{Demoulin, Fried, Pedisich, Kogias, Loo, Phan, and Zhang}}}
+\bibcite{fried_2020}{{7}{2020}{{Fried et~al.}}{{Fried, Ruan, Ousterhout, and Belay}}}
+\bibcite{gujarati_2020}{{8}{2020}{{Gujarati et~al.}}{{Gujarati, Karimi, Alzayat, Hao, Kaufmann, Vigfusson, and Mace}}}
+\bibcite{gunasekaran_2022}{{9}{2022}{{Gunasekaran et~al.}}{{}}}
+\bibcite{jin_2023}{{10}{2023}{{Jin et~al.}}{{Jin, Wu, Brooks, and Wei}}}
+\bibcite{kaffes_2019}{{11}{2019}{{Kaffes et~al.}}{{Kaffes, Chong, Humphries, Belay, Mazi{\`e}res, and Kozyrakis}}}
+\bibcite{li_2023}{{12}{2023}{{Li et~al.}}{{}}}
+\@writefile{toc}{\contentsline {paragraph}{Reproducibility.}{13}{section*.3}\protected@file@percent }
+\bibcite{maurer_2015}{{13}{2015}{{Maurer}}{{}}}
+\bibcite{nichols_2012}{{14}{2012}{{Nichols and Jacobson}}{{}}}
+\bibcite{ousterhout_2019}{{15}{2019}{{Ousterhout et~al.}}{{Ousterhout, Fried, Behrens, Belay, and Balakrishnan}}}
+\bibcite{palaniappan_2026}{{16}{2026}{{Palaniappan}}{{}}}
+\bibcite{qiu_2024}{{17}{2024}{{Qiu et~al.}}{{Qiu, Mao, Patke, Cui, Jha, Wang, Franke, Kalbarczyk, Ba{\c {s}}ar, and Iyer}}}
+\bibcite{roca_2026}{{18}{2026}{{Roca and Beltran}}{{}}}
+\bibcite{romero_2021}{{19}{2021}{{Romero et~al.}}{{Romero, Li, Yadwadkar, and Kozyrakis}}}
+\bibcite{shen_2019}{{20}{2019}{{Shen et~al.}}{{Shen, Chen, Jin, Zhao, Kong, Philipose, Krishnamurthy, and Sundaram}}}
+\bibcite{wu_2026}{{21}{2026}{{Wu et~al.}}{{}}}
+\bibcite{yu_2022}{{22}{2022}{{Yu et~al.}}{{Yu, Jeong, Kim, Kim, and Chun}}}
+\bibcite{zhang_2019}{{23}{2019}{{Zhang et~al.}}{{Zhang, Yu, Wang, and Yan}}}
+\bibcite{zhang_2023}{{24}{2023}{{Zhang et~al.}}{{Zhang, Tang, Khandelwal, and Stoica}}}
+\bibcite{zhou_2018}{{25}{2018}{{Zhou et~al.}}{{Zhou, Chen, Lin, Wang, She, Liu, Gu, Ooi, and Yang}}}
+\gdef \@abspage@last{15}

@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,graphicx,amsmath,hyperref,float,array,enumitem}
+\usepackage[numbers]{natbib}
+\setlength{\parskip}{0.4em}
+\title{Beyond Throughput: SLO-Aware Resource Management for CPU-Based Machine Learning Inference}
+\author{Draft manuscript --- author list and affiliations to be added}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small organisations often serve machine-learning models on CPU-only machines, where requests differ widely in cost, arrive in bursts and carry different latency deadlines. Throughput and mean latency hide what matters in that setting: how many requests finish before their deadline. We study whether an adaptive, workload-aware mechanism improves the number of deadline-meeting requests over conventional serving configurations. The mechanism couples an online per-model service-time predictor with earliest-deadline-first (EDF) dispatch, early rejection of requests predicted to miss their deadline, and an adaptive safety factor, and it optionally budgets intra-operator threads per request. We implement it in a CPU-only ONNX Runtime serving engine and compare it with sync FIFO, fixed concurrency limits (8, 16, 32), fixed batching, round-robin and least-loaded routing, on seven open models (trees, a linear model, an MLP, a CNN and a small transformer with random weights) under Poisson and bursty arrivals. On one 11-core Apple M3 Pro machine (505 runs), in a pre-specified confirmatory experiment with ten repetitions and new seeds, the mechanism met the deadline for 0.887 [95\% CI 0.838--0.937] of requests at 1000 req/s Poisson load and 0.888 [0.844--0.933] under 4$\times$ bursts at 700 req/s, against 0.732 and 0.755 for the best fixed concurrency limit (paired Wilcoxon $p=0.0098$ and $0.002$), and 0.079 and 0.257 for sync FIFO. The gain over the best static limit is $0.13$--$0.16$ in absolute terms. It comes with a cost: the 99th-percentile latency of served requests is about 56--61~ms higher than with that limit, and the process uses more memory. Ablations show that EDF ordering and a size-aware cost model carry the benefit. Core-budgeted thread selection, the explicit admission test and the adaptive safety factor showed no measurable effect in our setting, and we report this as a negative result. All results come from a single non-Linux machine without core pinning, and we do not compare against external serving frameworks; the claims are limited accordingly.
+\end{abstract}
+
+\section{Introduction}
+Machine-learning inference is increasingly served from CPU-only machines by organisations that cannot justify accelerators. Their workloads mix cheap tabular models with heavier neural models, input sizes vary by an order of magnitude, arrivals are bursty, and different requests tolerate different delays. Standard benchmarks report requests per second or mean latency. A server can score well on both while most of its requests miss their deadlines, because an unbounded FIFO queue keeps the CPU busy with work whose answer is already too late.
+
+We ask one question: \emph{can an adaptive, workload-aware inference manager improve the trade-off between deadline-meeting throughput, latency, CPU use and memory over conventional serving configurations on a fixed CPU budget?} We did not assume the answer is yes, and part of it is no.
+
+\paragraph{Contributions.}
+(1) A CPU-only serving engine in which baselines and the proposed mechanism are configurations of one code path, so they share workers, models, HTTP layer and instrumentation. (2) A mechanism that couples online cost prediction with EDF dispatch, early rejection and an adaptive safety factor, with a stated objective and complexity. (3) A reproducible workload generator and an experiment suite (505 runs) including a pre-specified confirmatory experiment. (4) An ablation study that separates the components that matter (EDF ordering, size-aware cost prediction) from those that did not (thread budgeting, explicit admission test, adaptive factor).
+
+\paragraph{What is not new.} EDF scheduling, queue-delay admission control and service-time prediction are established. Our contribution is an empirical characterisation of their combination for heterogeneous CPU inference, including where each part does and does not help.
+
+\input{related_work.tex}
+
+\section{Problem Formulation}
+A request $i$ names a model $m_i$, an input size $s_i$ (rows or sequence length) and a relative deadline $d_i$. Its service time on one core is $c(m_i, s_i)$, unknown to the server. The server owns $C$ cores. A request is \emph{good} if it receives a successful response no later than $d_i$ after arrival. Rejected, expired and late requests are failures. We maximise the \emph{SLO goodput}
+\begin{equation}
+G = \frac{1}{T}\,\bigl|\{\, i : \text{response} \le d_i \,\}\bigr| ,
+\end{equation}
+subject to the core budget: the sum of threads of running jobs is at most $C$ at all times. As a secondary objective we report CPU-seconds per successful request. We count rejections as failures so that shedding load cannot improve the metric by itself. Served-request tail latency is reported separately because it is not an objective: a mechanism that admits more requests near their deadlines will show a higher served P99.
+
+\section{Mechanism}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{../results/figs/fig_architecture.pdf}
+\caption{System architecture. A single event loop holds the policy; $C$ worker processes execute ONNX Runtime sessions.}\label{fig:arch}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{../results/figs/fig_control.pdf}
+\caption{Admission and control loop.}\label{fig:ctrl}\end{figure}
+
+\subsection{Cost predictor}
+For each (model, thread count) pair the server keeps an exponentially weighted least-squares fit $\hat c = a + b\,s$ from decayed sufficient statistics (decay 0.995), solved in closed form on each update, plus an exponentially weighted variance of one-step errors $\hat\sigma^2$. The tail estimate is $\hat c_{95} = \hat c + 1.64\,\hat\sigma$. When sizes are nearly constant the fit falls back to the mean. The predictor starts with no offline knowledge. An earlier covariance-form recursive least-squares version wound up when sizes clustered and rejected up to 41\% of requests at loads the server could carry; we replaced it, and the failure is a reason to test any online predictor against clustered inputs.
+
+\subsection{Admission, ordering and dispatch}
+On arrival of request $r$ with absolute deadline $D_r$, the server estimates the core-seconds of work that will run before it: the remaining predicted work of running jobs plus the predicted work of queued requests with deadline $\le D_r$. With $W$ this work divided by $C$,
+\begin{equation}
+\text{admit } r \iff t_{\text{now}} + \alpha W + \hat c_{95}(r) \le D_r .
+\end{equation}
+Admitted requests enter an EDF heap. When a core token and a worker are free, the earliest-deadline request is dispatched, unless its deadline can no longer be met ($t_{\text{now}} + 0.8\,\hat c(r) > D_r$), in which case it expires with an error response and consumes no CPU. The factor $\alpha\in[1,2]$ is adapted in windows of 100 completions: if the fraction of admitted requests that missed their deadline exceeds $\epsilon = 3\%$, $\alpha \leftarrow \alpha(1+\beta)$ with $\beta=0.15$; otherwise $\alpha\leftarrow\alpha(1-\gamma)$ with $\gamma=0.03$ (floored at 1). The window rule replaced a per-request rule that ratcheted $\alpha$ to its cap after jitter-induced misses and rejected up to 81\% of one model's requests.
+
+\subsection{Core-budgeted threads}
+Workers hold sessions for 1, 2 and 4 intra-operator threads. A job may use $t>1$ cores if enough tokens are free beyond what queued requests need and the predictor shows a speed-up of at least $1+0.5(t-1)$; unknown configurations are explored with probability 0.25. This component is evaluated as an ablation; it did not help (Section~\ref{sec:abl}).
+
+\subsection{Complexity and overhead}
+Admission scans the queue and running set, $O(Q+R)$ per arrival, with $Q$ bounded in practice by admission itself. Dispatch is $O(\log Q)$ with the heap. The predictor update is $O(1)$. Measured controller time was about 15~$\mu$s per request on average (Table~\ref{tab:over}), small against service times of 0.01--10~ms for the heaviest models, but not negligible for the cheapest model.
+
+\section{Experimental Method}
+\subsection{Hardware and software}
+Apple M3 Pro, 11 cores (5 performance, 6 efficiency), 18~GB RAM, macOS 26.2, Python 3.13, ONNX Runtime 1.32.0, scikit-learn 1.9.1, LightGBM 4.7.0, XGBoost 3.4.1, PyTorch 2.15.0 (export only), aiohttp 3.14.5. The server (one event loop plus $C=2$ worker processes unless stated), the load generator and the operating system share the machine. The machine ran on battery power. There is no core pinning, frequency control or energy measurement. Each run started a fresh server, ran a 6\,s warm-up trace, reset the logs and replayed a 12\,s trace. Intra-operator spinning in ONNX Runtime was disabled for all policies.
+
+\subsection{Models}
+\begin{table}[H]\centering\small\resizebox{\linewidth}{!}{\input{tables/models.tex}}
+\caption{Model zoo. Neural models use random weights, so only latency is meaningful; tree and linear models are trained on synthetic data. Speed-up is ratio of 1-thread to 4-thread latency at maximum size.}\end{table}
+
+\subsection{Workloads}
+Traces are generated deterministically from a seed. Arrivals are Poisson or a two-state Markov-modulated Poisson process (MMPP) whose long-run mean equals the stated rate and whose burstiness is the high/low rate ratio (1, 2, 4, 8; mean sojourn 2\,s). The mix weights the CNN and transformer four times as much as each of the other five models (the ``heavy'' mix). Input sizes follow a clipped log-normal. Deadlines are $12\times$ the single-thread profiled service time of the request (6$\times$ for a random 30\%), with an 8\,ms floor. With two cores this workload saturates at roughly 800--1000 req/s. \emph{All workloads are synthetic}: there is no real arrival trace, and request payloads are generated inside the worker from (model, size, seed), which removes network and serialisation cost.
+
+\subsection{Baselines}
+\begin{description}[leftmargin=1em,itemsep=0pt]
+\item[Sync FIFO] $C$ workers, one thread each, unbounded FIFO queue.
+\item[Fixed $L$] as above, rejecting arrivals when $L$ requests are outstanding; $L\in\{8,16,32\}$. We report all three. The best $L$ depends on load and was chosen after the fact, which favours the baseline.
+\item[Batching] fixed limit 32; same-model tabular requests batched up to 8 requests or 64 rows with a 2\,ms wait.
+\item[Round-robin, least-loaded] immediate assignment to per-worker FIFO queues.
+\end{description}
+We did not install or compare against Triton, OpenVINO Model Server, TorchServe or other external servers; this is a limitation (Section~\ref{sec:threats}).
+
+\subsection{Experiments and statistics}
+E1: load sweep (400--1300 req/s Poisson, 4 repetitions). E2: burstiness sweep at 700 req/s (5 repetitions). E3: ablations at 800 req/s with 4$\times$ bursts (6 repetitions). E4: core-count sensitivity (2, 3, 4 cores, 3 repetitions; descriptive only). E5: a confirmatory experiment, defined after E1--E3 showed the direction of the effect, comparing the mechanism with sync FIFO, fixed 8 and fixed 16 at two workloads with 10 repetitions and new seeds. Repetitions are paired by trace seed across policies. We report 95\% $t$-intervals over repetitions and exact paired Wilcoxon tests with $d_z$. With 4--5 repetitions the smallest attainable two-sided $p$ is 0.0625--0.125, so E1--E3 cannot establish significance for most pairs; only E5 does. We make no multiple-comparison correction and treat E5 as the primary evidence.
+
+\section{Results}
+\subsection{Confirmatory comparison}
+\begin{table}[H]\centering\scriptsize\resizebox{\linewidth}{!}{\input{tables/e5.tex}}
+\caption{E5 (10 paired repetitions, new seeds). SLO-met fraction counts rejected and expired requests as failures.}\label{tab:e5}\end{table}
+Table~\ref{tab:e5} shows the primary result. At 1000 req/s Poisson load the mechanism met the deadline for 0.887 of requests against 0.732 for fixed $L{=}8$ (difference $0.156$, $p=0.0098$, $d_z=1.11$), and at 700 req/s with $4\times$ bursts 0.888 against 0.755 (difference $0.133$, $p=0.002$, $d_z=1.47$). Sync FIFO collapses in both cases (0.079 and 0.257) because its queue grows without bound and nearly every response is late. The 99th percentile of \emph{served} latency, however, is $56$--$61$\,ms higher than with fixed 8 ($p=0.002$): the mechanism serves requests that a tight static limit would have refused, and many finish close to their deadline. Fixed 8 buys a low served tail by rejecting 17--19\% of requests.
+
+\subsection{Load sweep and burstiness}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/figs/fig_load_sweep.pdf}
+\caption{E1: Poisson load sweep, 4 repetitions, 95\% CIs.}\label{fig:load}\end{figure}
+\begin{table}[H]\centering\scriptsize\input{tables/e1.tex}
+\caption{E1 means over 4 repetitions (confidence intervals in the CSV tables).}\end{table}
+At or below 600 req/s all policies meet most deadlines and differences are within noise; the mechanism is not better, and at 400 req/s it rejects slightly more than necessary. From 800 req/s upward, sync FIFO, round-robin, least-loaded and batching degrade sharply, and by 1300 req/s the first three meet essentially no deadline. Fixed $L{=}8$ is the strongest static baseline above 800 req/s; no single $L$ is best across loads, since sync FIFO is best at 400 req/s. Figure~\ref{fig:burst} shows the effect of burstiness at a fixed mean rate: all policies lose ground as bursts grow, and the mechanism had the highest SLO-met fraction at every burstiness level. The mechanism's absolute SLO-met fraction falls from 0.955 (no burstiness) to 0.794 (8$\times$).
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/figs/fig_burst.pdf}
+\caption{E2: burstiness sensitivity at 700 req/s mean, 5 repetitions.}\label{fig:burst}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth]{../results/figs/fig_latency_ecdf.pdf}
+\caption{Latency ECDF of served requests (burst $\times$4, repetition 0). The curve is normalised by offered requests, so it plateaus below 1 where requests were rejected.}\end{figure}
+
+\subsection{Ablations}\label{sec:abl}
+\begin{table}[H]\centering\scriptsize\resizebox{\linewidth}{!}{\input{tables/e3.tex}}
+\caption{E3 ablations (6 paired repetitions; smallest attainable $p$ is 0.031). Change is variant minus full mechanism.}\label{tab:abl}\end{table}
+Table~\ref{tab:abl} and Figure~\ref{fig:abl} give the ablations. Replacing EDF with FIFO lowers the SLO-met fraction by 0.25 ($p=0.031$), and replacing the size-aware cost model with a single mean service time lowers it by 0.21 ($p=0.031$). Heavy predictor noise ($\sigma=1.0$) costs 0.12 (not significant at $n=6$); moderate noise ($\sigma=0.5$) costs 0.02. The online predictor performed as well as an oracle that reads an offline profile (0.818 vs.\ 0.835, $p=0.56$). Three components showed no measurable effect: the explicit admission test (0.831 without it; EDF plus expiry of hopeless requests already sheds the same load), the adaptive $\alpha$ (0.814 without it) and core-budgeted thread selection (0.839 without it). These are null results at $n=6$, so small effects cannot be excluded; but the thread-budgeting variant also holds sessions for three thread counts per worker and used about 280~MB more peak memory than the variant without it in E3 (986 vs.\ 708~MB), so on this evidence it is a cost without a benefit. We therefore recommend the simpler mechanism (EDF, size-aware prediction, expiry of hopeless requests) for workloads like ours.
+\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{../results/figs/fig_ablation.pdf}
+\caption{E3 ablation results with 95\% CIs.}\label{fig:abl}\end{figure}
+
+\subsection{Resources, efficiency and overhead}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/figs/fig_resources.pdf}
+\caption{System CPU utilisation and server memory over time (burst $\times$4, repetition 0).}\end{figure}
+\begin{table}[H]\centering\small\input{tables/overhead.tex}
+\caption{Instrumentation and controller overhead, averaged over all runs.}\label{tab:over}\end{table}
+CPU time per successful request was about 2~ms and requests per CPU-second were similar across policies (roughly 480--540 in E1), so the mechanism did not make each request cheaper; the gain is in which requests are served. Peak memory was higher for the mechanism (about 1.1~GB against 0.8~GB for sync FIFO). Instrumentation overhead was bounded by measuring client send lag: the median of per-run P99 lag was about 1.6~ms. The P99 lag exceeded 10~ms in 3--4\% of runs for the fixed-limit and full mechanism configurations and in 12--22\% of runs for sync FIFO, round-robin and least-loaded, which were overloaded with thousands of timed-out requests; the maximum was 418~ms. For those overloaded runs client-side lag inflates measured latency, though their failure is dominated by queueing.
+
+\subsection{Core-count sensitivity}
+E4 (descriptive, 3 repetitions) scaled the core count and offered load together. The mechanism had the highest SLO-met fraction at 2 and 4 cores among the policies run (0.831 and 0.838 against 0.466 and 0.725 for fixed 16). At 3 cores it fell to 0.741 with a higher rejection fraction (0.212), though still above fixed 16 (0.587), reflecting a load that sat closer to saturation, so the offered rate was not matched across core counts; we do not draw a scaling conclusion from E4. At 4 cores the single-threaded event loop and the client approach their own limits.
+
+\section{Discussion}
+The results support a narrow claim: when a CPU server is loaded past its capacity, ordering by deadline and refusing work that a size-aware model says is hopeless raises the number of deadline-meeting responses well above FIFO policies and moderately above the best tuned static limit. They do not show that the mechanism helps below saturation, that adaptive thread allocation helps, or that the explicit admission test matters once expiry is in place. Static limits are cheap and, if tuned for the expected load, capture much of the benefit; the mechanism's advantage is that it did not need tuning per load level, whereas the best $L$ changed with load. We did not run an experiment that varies the mix to test this claim directly.
+
+\section{Threats to Validity}\label{sec:threats}
+\begin{itemize}[itemsep=0pt]
+\item \textbf{Single machine, not Linux.} All data come from one Apple M3 Pro with heterogeneous cores, no core pinning and no frequency control, running on battery power, with the load generator on the same machine. Results may not transfer to x86 Linux servers. A Docker image and a Colab notebook are provided, but the Docker image has not been built or run, and a Colab reproduction has not been completed.
+\item \textbf{Synthetic workloads only.} There is no real arrival trace. Neural models have random weights, so latency is realistic but outputs are meaningless. Payloads are generated in the worker, so network and serialisation costs are absent.
+\item \textbf{Deadlines are defined by us} as multiples of single-thread service time. Different deadline rules could change the ranking.
+\item \textbf{Baseline strength.} Fixed limits were tuned only over $\{8,16,32\}$ and chosen post hoc; sync FIFO and queue-based policies were not given admission control. No external serving framework was tested. Fixed batching was crude.
+\item \textbf{Statistical power.} E1--E4 use 3--6 repetitions, which cannot reach significance for many pairs. E5 was defined after seeing earlier results, so it confirms a direction already observed, using fresh seeds. No multiplicity correction was applied.
+\item \textbf{Front-end limit.} A single Python event loop limits throughput at a few thousand req/s; we chose two worker cores so compute, not the front end, saturated first.
+\item \textbf{Not measured:} energy, cost per request, model-aware routing and graceful degradation to cheaper models, which were left out of scope; the Prometheus endpoint exists but Grafana dashboards were not built.
+\end{itemize}
+
+\section{Conclusion}
+On one machine and synthetic workloads, deadline-ordered dispatch with an online size-aware cost model improved the fraction of requests that met their deadlines over tuned static concurrency limits by 0.13--0.16 under overload and bursts, at the price of a higher served tail and more memory. Most of the benefit came from two simple components, and three others added nothing measurable. Confirming the result on dedicated multi-core Linux hardware with real traces and external serving frameworks is the necessary next step.
+
+\paragraph{Reproducibility.} Code, raw per-request logs (not committed), scripts to regenerate every table and figure, a Dockerfile and a Colab notebook are in the project repository (\url{https://github.com/sunraj-patel/cpu-efficient}).
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

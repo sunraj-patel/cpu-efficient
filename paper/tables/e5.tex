@@ -1,0 +1,11 @@
+\begin{tabular}{llllrr}\toprule Workload & Policy & SLO-met fraction [95\% CI] & Goodput req/s [95\% CI] & Rejected & P99 served (ms) \\\midrule
+MMPP ($\times$4), 700 req/s & Sync FIFO & 0.257 [0.104, 0.409] & 140 [93, 187] & 0.000 & 794 \\
+MMPP ($\times$4), 700 req/s & Fixed $L{=}8$ & 0.755 [0.695, 0.815] & 505 [421, 589] & 0.177 & 21 \\
+MMPP ($\times$4), 700 req/s & Fixed $L{=}16$ & 0.619 [0.534, 0.703] & 404 [353, 456] & 0.117 & 29 \\
+MMPP ($\times$4), 700 req/s & SLO-aware & 0.888 [0.844, 0.933] & 600 [489, 711] & 0.075 & 77 \\
+\midrule
+Poisson, 1000 req/s & Sync FIFO & 0.079 [0.019, 0.139] & 79 [19, 138] & 0.000 & 762 \\
+Poisson, 1000 req/s & Fixed $L{=}8$ & 0.732 [0.670, 0.794] & 731 [668, 794] & 0.188 & 21 \\
+Poisson, 1000 req/s & Fixed $L{=}16$ & 0.606 [0.537, 0.675] & 605 [538, 673] & 0.102 & 31 \\
+Poisson, 1000 req/s & SLO-aware & 0.887 [0.838, 0.937] & 887 [836, 937] & 0.071 & 82 \\
+\bottomrule\end{tabular}

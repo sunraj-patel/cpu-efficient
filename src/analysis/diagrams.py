@@ -23,13 +23,13 @@ def arrow(ax, a, b, text="", dy=0.12):
 def architecture():
     fig, ax = plt.subplots(figsize=(8, 3.4))
     ax.set_xlim(0, 10); ax.set_ylim(0, 4.2); ax.axis("off")
-    box(ax, 0.1, 1.6, 1.4, 1.0, "Open-loop\nload generator\n(Poisson / MMPP)", fc="#f2f2f2", ec="#555")
-    box(ax, 2.0, 1.6, 1.5, 1.0, "HTTP front end\n(aiohttp)\nmodel, size, deadline")
-    box(ax, 4.0, 2.7, 2.0, 1.1, "Admission control\npredicted finish <= deadline?\nreject early (HTTP 429)", fc="#fde9e7", ec="#c0392b")
-    box(ax, 4.0, 1.2, 2.0, 1.1, "EDF queue +\ncore-token dispatcher\n(threads per job)", fc="#fdf3dc", ec="#b7791f")
+    box(ax, 0.0, 1.6, 1.6, 1.0, "Open-loop load\ngenerator\n(Poisson / MMPP)", fc="#f2f2f2", ec="#555", fs=7)
+    box(ax, 2.0, 1.6, 1.6, 1.0, "HTTP front end\n(aiohttp)\nmodel, size, deadline", fs=7)
+    box(ax, 3.9, 2.7, 2.3, 1.1, "Admission control\npredicted finish <= deadline?\nreject early (HTTP 429)", fc="#fde9e7", ec="#c0392b", fs=7)
+    box(ax, 3.9, 1.2, 2.3, 1.1, "EDF queue +\ncore-token dispatcher\n(threads per job)", fc="#fdf3dc", ec="#b7791f", fs=7)
     box(ax, 4.0, 0.0, 2.0, 0.8, "Cost predictor\n(per model, threads; EW least squares)", fc="#e6f4ea", ec="#2f855a", fs=7)
     for i in range(3):
-        box(ax, 6.7 + 0.5 * i, 2.0 - 0.45 * i, 1.5, 0.8, f"Worker {i + 1}" if i < 2 else "Worker C\nORT sessions t=1,2,4", fc="#ede7f6", ec="#6b46c1", fs=7)
+        box(ax, 6.7 + 0.5 * i, 2.0 - 0.45 * i, 1.5, 0.8, f"Worker {i + 1}" if i < 2 else "Worker C\n(ORT, t=1,2,4)", fc="#ede7f6", ec="#6b46c1", fs=7)
     box(ax, 8.5, 0.0, 1.4, 0.8, "Metrics\n/metrics, /dump", fc="#f2f2f2", ec="#555", fs=7)
     arrow(ax, (1.5, 2.1), (2.0, 2.1))
     arrow(ax, (3.5, 2.3), (4.0, 3.1))
