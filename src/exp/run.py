@@ -1,5 +1,6 @@
 """Run one (policy, workload, repetition): start server, warm up, replay trace, save raw logs."""
 import argparse
+import shutil
 import asyncio
 import json
 import os
@@ -34,6 +35,24 @@ def http(port, path, method="GET"):
     return json.loads(urllib.request.urlopen(req, timeout=60).read())
 
 
+def _cpuset(spec):
+    out = set()
+    for part in spec.split(","):
+        a, _, b = part.partition("-")
+        out |= set(range(int(a), int(b or a) + 1))
+    return out
+
+
+def _cpu_model():
+    try:
+        for l in open("/proc/cpuinfo"):
+            if l.startswith("model name"):
+                return l.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor()
+
+
 def _power():
     try:
         return subprocess.run(['pmset', '-g', 'batt'], capture_output=True, text=True).stdout.splitlines()[0]
@@ -53,6 +72,10 @@ def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, 
     cmd = [PY, "-m", "src.serve.server", "--policy", policy, "--cores", str(cores), "--limit", str(limit),
            "--port", str(port), "--models", MODELS, "--profile", "models/profile.json",
            "--over", json.dumps(over)]
+    if os.environ.get("CE_SERVER_CPUS") and shutil.which("taskset"):   # Linux isolation: server tree on its own cores
+        cmd = ["taskset", "-c", os.environ["CE_SERVER_CPUS"]] + cmd
+    if os.environ.get("CE_CLIENT_CPUS") and hasattr(os, "sched_setaffinity"):
+        os.sched_setaffinity(0, _cpuset(os.environ["CE_CLIENT_CPUS"]))
     srv = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     try:
         wait_ready(port)
@@ -75,7 +98,7 @@ def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, 
     name = f"{tag}{policy}_L{limit}_r{wl['rate']:g}_b{wl.get('burst', 1):g}_c{cores}_rep{rep}.json"
     out = dict(label=tag.rstrip('_'), power=_power(), policy=policy, cores=cores, limit=limit, over=over, wl=wl, rep=rep,
                client=res, server=dump, wall=(t_end - t_start),
-               env=dict(platform=platform.platform(), machine=platform.machine(),
+               env=dict(cpu=_cpu_model(), pinned=os.environ.get('CE_SERVER_CPUS', ''), platform=platform.platform(), machine=platform.machine(),
                         python=platform.python_version()))
     json.dump(out, open(os.path.join(outdir, name), "w"))
     return os.path.join(outdir, name)

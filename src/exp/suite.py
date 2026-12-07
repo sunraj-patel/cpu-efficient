@@ -59,6 +59,9 @@ COLAB = os.environ.get("CE_COLAB") == "1"   # small-machine mode: 1 worker core,
 
 def jobs(exp, reps):
     out = _jobs(exp, reps)
+    sc = float(os.environ.get("CE_RATE_SCALE", "1"))
+    if sc != 1.0:   # rescale offered load to this machine's capacity (set from profile ratio)
+        out = [(e, l, p, c, lim, o, dict(w, rate=round(w["rate"] * sc, 1)), r) for (e, l, p, c, lim, o, w, r) in out]
     if COLAB:
         if exp == "E4":
             return []   # core-count sensitivity needs more cores than a 2-vCPU VM has
