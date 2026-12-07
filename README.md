@@ -25,3 +25,7 @@ The Dockerfile has not been built or tested on the development machine (no Docke
 ## Caveats
 Developed and measured on an Apple M3 Pro (macOS, no core pinning, no energy counters).
 See the manuscript's threats-to-validity section.
+
+
+## Raw data
+`results/raw/` (per-request logs, ~500 runs) is not committed. A compressed archive is attached to the GitHub release when published; until then regenerate it with `python -m src.exp.suite <E1..E6>`.

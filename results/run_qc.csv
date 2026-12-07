@@ -1,0 +1,666 @@
+exp,file,ratio,power
+E5,fixed16_fixed_L16_r700_b4_c2_rep8.json,1.1609300979908541,
+E5,sync_sync_L0_r700_b4_c2_rep9.json,1.1420370121643315,
+E5,slo_slo_L0_r1000_b1_c2_rep8.json,1.102349318903619,
+E5,fixed8_fixed_L8_r700_b4_c2_rep8.json,1.2536075704278575,
+E5,sync_sync_L0_r1000_b1_c2_rep4.json,1.1325787985116749,
+E5,fixed16_fixed_L16_r700_b4_c2_rep4.json,1.1344640712459095,
+E5,sync_sync_L0_r700_b4_c2_rep5.json,1.091914191277114,
+E5,slo_slo_L0_r700_b4_c2_rep7.json,1.108691034630689,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep2.json,1.1802638102318026,
+E5,slo_slo_L0_r1000_b1_c2_rep4.json,1.141275912663614,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep1.json,1.1105532773232252,
+E5,sync_sync_L0_r1000_b1_c2_rep8.json,1.118128143803544,
+E5,fixed8_fixed_L8_r700_b4_c2_rep4.json,1.2115656035960471,
+E5,fixed8_fixed_L8_r700_b4_c2_rep5.json,1.099713125684449,
+E5,sync_sync_L0_r1000_b1_c2_rep9.json,1.1566370248591793,
+E5,slo_slo_L0_r1000_b1_c2_rep5.json,1.1237463165872366,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep0.json,1.164119771811479,
+E5,slo_slo_L0_r700_b4_c2_rep6.json,1.1172749446328114,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep3.json,1.1302495025255552,
+E5,sync_sync_L0_r700_b4_c2_rep4.json,1.162511771995978,
+E5,fixed16_fixed_L16_r700_b4_c2_rep5.json,1.1730773594587716,
+E5,sync_sync_L0_r1000_b1_c2_rep5.json,1.1764320496127916,
+E5,fixed8_fixed_L8_r700_b4_c2_rep9.json,1.1777138076473108,
+E5,slo_slo_L0_r1000_b1_c2_rep9.json,1.1125732664617443,
+E5,sync_sync_L0_r700_b4_c2_rep8.json,1.1305019165801893,
+E5,fixed16_fixed_L16_r700_b4_c2_rep9.json,1.1488124003564022,
+E5,fixed16_fixed_L16_r700_b4_c2_rep2.json,1.1206862785764449,
+E5,sync_sync_L0_r700_b4_c2_rep3.json,1.1798411913019518,
+E5,slo_slo_L0_r700_b4_c2_rep1.json,1.169552064422102,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep4.json,1.152884635685744,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep7.json,1.095816179404561,
+E5,slo_slo_L0_r1000_b1_c2_rep2.json,1.103339639437769,
+E5,fixed8_fixed_L8_r700_b4_c2_rep2.json,1.1581938343894727,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep8.json,1.2866203336686077,
+E5,sync_sync_L0_r1000_b1_c2_rep2.json,1.1333459981229195,
+E5,sync_sync_L0_r1000_b1_c2_rep3.json,1.0980667392375034,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep9.json,1.12387888766706,
+E5,fixed8_fixed_L8_r700_b4_c2_rep3.json,1.0946858872233656,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep6.json,1.1989483247437742,
+E5,slo_slo_L0_r1000_b1_c2_rep3.json,1.1705687385566357,
+E5,slo_slo_L0_r700_b4_c2_rep0.json,1.1332215281267621,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep5.json,1.1821369945971063,
+E5,sync_sync_L0_r700_b4_c2_rep2.json,1.1156563760704818,
+E5,fixed16_fixed_L16_r700_b4_c2_rep3.json,1.179034163834249,
+E5,fixed8_fixed_L8_r700_b4_c2_rep0.json,1.1639172939656057,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep5.json,1.1546353954516175,
+E5,slo_slo_L0_r1000_b1_c2_rep0.json,1.1227969315552766,
+E5,slo_slo_L0_r700_b4_c2_rep3.json,1.1439436167406405,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep6.json,1.114426887467348,
+E5,sync_sync_L0_r700_b4_c2_rep1.json,1.3861817683643134,
+E5,fixed16_fixed_L16_r700_b4_c2_rep0.json,1.137799372587764,
+E5,sync_sync_L0_r1000_b1_c2_rep0.json,1.1662107653589844,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep9.json,1.153154692751842,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep8.json,1.152487513892238,
+E5,sync_sync_L0_r1000_b1_c2_rep1.json,1.1058316803710895,
+E5,fixed16_fixed_L16_r700_b4_c2_rep1.json,1.2887612224884144,
+E5,sync_sync_L0_r700_b4_c2_rep0.json,1.1348430917576133,
+E5,slo_slo_L0_r700_b4_c2_rep2.json,1.1427706499647203,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep7.json,1.1342305682253782,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep4.json,1.0920953278417445,
+E5,slo_slo_L0_r1000_b1_c2_rep1.json,1.2052570962717504,
+E5,fixed8_fixed_L8_r700_b4_c2_rep1.json,1.1305875329506694,
+E5,sync_sync_L0_r1000_b1_c2_rep6.json,1.0987225990955054,
+E5,slo_slo_L0_r700_b4_c2_rep9.json,1.1080121301510377,
+E5,fixed8_fixed_L8_r700_b4_c2_rep6.json,1.1610690732334108,
+E5,slo_slo_L0_r1000_b1_c2_rep6.json,1.1560158528192752,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep3.json,1.098543897499999,
+E5,slo_slo_L0_r700_b4_c2_rep5.json,1.1754938203065886,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep0.json,1.160081701226402,
+E5,sync_sync_L0_r700_b4_c2_rep7.json,1.1521198549778664,
+E5,fixed16_fixed_L16_r700_b4_c2_rep6.json,1.0961357944135264,
+E5,fixed16_fixed_L16_r700_b4_c2_rep7.json,1.148743300778062,
+E5,sync_sync_L0_r700_b4_c2_rep6.json,1.1451035740787074,
+E5,slo_slo_L0_r700_b4_c2_rep4.json,1.119432112197197,
+E5,fixed8_fixed_L8_r1000_b1_c2_rep1.json,1.1567953527913304,
+E5,slo_slo_L0_r1000_b1_c2_rep7.json,1.1943787817466172,
+E5,fixed16_fixed_L16_r1000_b1_c2_rep2.json,1.1486993929479745,
+E5,fixed8_fixed_L8_r700_b4_c2_rep7.json,1.1855118425664737,
+E5,slo_slo_L0_r700_b4_c2_rep8.json,1.1274089710633302,
+E5,sync_sync_L0_r1000_b1_c2_rep7.json,1.105331945999627,
+E2,fixed32_fixed_L32_r700_b1_c2_rep1.json,1.2431089400233288,
+E2,batch_batch_L32_r700_b1_c2_rep3.json,1.3475311531902774,
+E2,batch_batch_L32_r700_b2_c2_rep1.json,1.1736369897549184,
+E2,slo_slo_L0_r700_b1_c2_rep4.json,1.114341749105682,
+E2,fixed32_fixed_L32_r700_b2_c2_rep3.json,1.1409993800020797,
+E2,sync_sync_L0_r700_b2_c2_rep4.json,1.1947417344242868,
+E2,ll_ll_L0_r700_b4_c2_rep1.json,1.204102685611653,
+E2,rr_rr_L0_r700_b2_c2_rep2.json,1.1661621369852666,
+E2,rr_rr_L0_r700_b1_c2_rep0.json,1.1685601117887814,
+E2,fixed16_fixed_L16_r700_b4_c2_rep4.json,1.1163166972660918,
+E2,ll_ll_L0_r700_b2_c2_rep0.json,1.1569217592190641,
+E2,sync_sync_L0_r700_b8_c2_rep3.json,1.1589757181624643,
+E2,ll_ll_L0_r700_b1_c2_rep2.json,1.1944436859087217,
+E2,fixed16_fixed_L16_r700_b8_c2_rep2.json,1.1465742975755293,
+E2,batch_batch_L32_r700_b4_c2_rep0.json,1.176810735222656,
+E2,fixed32_fixed_L32_r700_b4_c2_rep2.json,1.3333469335376638,
+E2,slo_slo_L0_r700_b8_c2_rep1.json,1.1864889881168998,
+E2,fixed32_fixed_L32_r700_b8_c2_rep4.json,1.1813299022851043,
+E2,fixed8_fixed_L8_r700_b4_c2_rep4.json,1.1244428759829874,
+E2,fixed8_fixed_L8_r700_b8_c2_rep2.json,1.1722866786743475,
+E2,rr_rr_L0_r700_b4_c2_rep3.json,1.282102068890326,
+E2,fixed8_fixed_L8_r700_b8_c2_rep3.json,1.154054120703126,
+E2,rr_rr_L0_r700_b4_c2_rep2.json,1.2101573129879368,
+E2,rr_rr_L0_r700_b8_c2_rep4.json,1.172645207597136,
+E2,slo_slo_L0_r700_b8_c2_rep0.json,1.2342344030564982,
+E2,batch_batch_L32_r700_b4_c2_rep1.json,1.2193309444419385,
+E2,fixed32_fixed_L32_r700_b4_c2_rep3.json,1.1642555755950275,
+E2,sync_sync_L0_r700_b4_c2_rep4.json,1.1237299062941324,
+E2,fixed16_fixed_L16_r700_b8_c2_rep3.json,1.3499071512088494,
+E2,ll_ll_L0_r700_b1_c2_rep3.json,1.1270613742742321,
+E2,ll_ll_L0_r700_b2_c2_rep1.json,1.1673057584184408,
+E2,sync_sync_L0_r700_b8_c2_rep2.json,1.169353807802259,
+E2,fixed8_fixed_L8_r700_b2_c2_rep4.json,1.1629991178082135,
+E2,rr_rr_L0_r700_b1_c2_rep1.json,1.1936809473786614,
+E2,rr_rr_L0_r700_b2_c2_rep3.json,1.1213679726336288,
+E2,fixed16_fixed_L16_r700_b2_c2_rep4.json,1.1204324946228397,
+E2,ll_ll_L0_r700_b4_c2_rep0.json,1.156870683658903,
+E2,batch_batch_L32_r700_b2_c2_rep0.json,1.2305799029505649,
+E2,fixed32_fixed_L32_r700_b2_c2_rep2.json,1.1776147583049867,
+E2,fixed32_fixed_L32_r700_b1_c2_rep0.json,1.168082885589385,
+E2,batch_batch_L32_r700_b1_c2_rep2.json,1.3858282404814828,
+E2,fixed16_fixed_L16_r700_b4_c2_rep2.json,1.1912420943881625,
+E2,ll_ll_L0_r700_b1_c2_rep4.json,1.1581387135599603,
+E2,sync_sync_L0_r700_b4_c2_rep3.json,1.1571986248124155,
+E2,fixed16_fixed_L16_r700_b8_c2_rep4.json,1.1362457667931174,
+E2,fixed32_fixed_L32_r700_b4_c2_rep4.json,1.161465090216853,
+E2,fixed32_fixed_L32_r700_b8_c2_rep2.json,1.177119506182926,
+E2,batch_batch_L32_r700_b8_c2_rep0.json,1.195769584533831,
+E2,slo_slo_L0_r700_b4_c2_rep1.json,1.1918583955553963,
+E2,fixed8_fixed_L8_r700_b4_c2_rep2.json,1.187321850904134,
+E2,rr_rr_L0_r700_b8_c2_rep3.json,1.4060246115672177,
+E2,fixed8_fixed_L8_r700_b8_c2_rep4.json,1.1228901179952728,
+E2,slo_slo_L0_r700_b2_c2_rep0.json,1.1508912934640385,
+E2,slo_slo_L0_r700_b1_c2_rep2.json,1.1924495982850687,
+E2,fixed16_fixed_L16_r700_b1_c2_rep1.json,1.1806036302093776,
+E2,sync_sync_L0_r700_b2_c2_rep2.json,1.1297874513908424,
+E2,ll_ll_L0_r700_b8_c2_rep1.json,1.1830842071828018,
+E2,sync_sync_L0_r700_b1_c2_rep0.json,1.1522707413326478,
+E2,fixed16_fixed_L16_r700_b2_c2_rep3.json,1.22532562589486,
+E2,fixed8_fixed_L8_r700_b1_c2_rep1.json,1.1738457522730565,
+E2,rr_rr_L0_r700_b2_c2_rep4.json,1.1041392686455729,
+E2,fixed8_fixed_L8_r700_b2_c2_rep3.json,1.1584756977784882,
+E2,fixed8_fixed_L8_r700_b2_c2_rep2.json,1.208778284279576,
+E2,fixed8_fixed_L8_r700_b1_c2_rep0.json,1.1801144873698377,
+E2,fixed16_fixed_L16_r700_b2_c2_rep2.json,1.1793505853465034,
+E2,sync_sync_L0_r700_b1_c2_rep1.json,1.1690358853026608,
+E2,sync_sync_L0_r700_b2_c2_rep3.json,1.204234466970226,
+E2,ll_ll_L0_r700_b8_c2_rep0.json,1.1419787481252242,
+E2,fixed16_fixed_L16_r700_b1_c2_rep0.json,1.1457067875771987,
+E2,slo_slo_L0_r700_b1_c2_rep3.json,1.2149901176380524,
+E2,fixed32_fixed_L32_r700_b2_c2_rep4.json,1.1179007199832915,
+E2,slo_slo_L0_r700_b2_c2_rep1.json,1.252571783044609,
+E2,batch_batch_L32_r700_b1_c2_rep4.json,1.1999481993399441,
+E2,rr_rr_L0_r700_b4_c2_rep4.json,1.1189056794279244,
+E2,fixed8_fixed_L8_r700_b4_c2_rep3.json,1.1599782952827264,
+E2,rr_rr_L0_r700_b8_c2_rep2.json,1.1940308056898883,
+E2,slo_slo_L0_r700_b4_c2_rep0.json,1.2419416360854636,
+E2,fixed32_fixed_L32_r700_b8_c2_rep3.json,1.1174002472027098,
+E2,batch_batch_L32_r700_b8_c2_rep1.json,1.2084698425499651,
+E2,sync_sync_L0_r700_b4_c2_rep2.json,1.1813275344667684,
+E2,fixed16_fixed_L16_r700_b4_c2_rep3.json,1.1625084802947119,
+E2,sync_sync_L0_r700_b8_c2_rep4.json,1.1233851668741952,
+E2,rr_rr_L0_r700_b8_c2_rep1.json,1.1891542903350292,
+E2,fixed8_fixed_L8_r700_b4_c2_rep0.json,1.1645752015912336,
+E2,slo_slo_L0_r700_b4_c2_rep3.json,1.1577084371606061,
+E2,batch_batch_L32_r700_b8_c2_rep2.json,1.1837434477506315,
+E2,fixed32_fixed_L32_r700_b8_c2_rep0.json,1.221833934900478,
+E2,batch_batch_L32_r700_b4_c2_rep4.json,1.1267485400771458,
+E2,sync_sync_L0_r700_b4_c2_rep1.json,1.176362827234171,
+E2,fixed16_fixed_L16_r700_b4_c2_rep0.json,1.1253425724375972,
+E2,ll_ll_L0_r700_b2_c2_rep4.json,1.259586018182211,
+E2,fixed8_fixed_L8_r700_b2_c2_rep1.json,1.1232753039120558,
+E2,rr_rr_L0_r700_b1_c2_rep4.json,1.2882122820483715,
+E2,fixed8_fixed_L8_r700_b1_c2_rep3.json,1.3106537855714047,
+E2,fixed16_fixed_L16_r700_b2_c2_rep1.json,1.162700378257207,
+E2,sync_sync_L0_r700_b1_c2_rep2.json,1.2083614644956409,
+E2,ll_ll_L0_r700_b8_c2_rep3.json,1.1837161192291286,
+E2,sync_sync_L0_r700_b2_c2_rep0.json,1.1521729548273298,
+E2,fixed16_fixed_L16_r700_b1_c2_rep3.json,1.1484701782027806,
+E2,slo_slo_L0_r700_b1_c2_rep0.json,1.128481804793837,
+E2,slo_slo_L0_r700_b2_c2_rep2.json,1.1745983199880028,
+E2,slo_slo_L0_r700_b2_c2_rep3.json,1.172919421363471,
+E2,fixed32_fixed_L32_r700_b1_c2_rep4.json,1.14537422898664,
+E2,slo_slo_L0_r700_b1_c2_rep1.json,1.3585153181231076,
+E2,batch_batch_L32_r700_b2_c2_rep4.json,1.2231167398806426,
+E2,fixed16_fixed_L16_r700_b1_c2_rep2.json,1.1378697221415839,
+E2,ll_ll_L0_r700_b8_c2_rep2.json,1.1552255346686473,
+E2,sync_sync_L0_r700_b2_c2_rep1.json,1.148580062853486,
+E2,sync_sync_L0_r700_b1_c2_rep3.json,1.127148718741936,
+E2,fixed16_fixed_L16_r700_b2_c2_rep0.json,1.143183379375671,
+E2,ll_ll_L0_r700_b4_c2_rep4.json,1.1014427191057052,
+E2,fixed8_fixed_L8_r700_b1_c2_rep2.json,1.1916615825810744,
+E2,fixed8_fixed_L8_r700_b2_c2_rep0.json,1.1572171587511257,
+E2,fixed16_fixed_L16_r700_b4_c2_rep1.json,1.2342961310611924,
+E2,sync_sync_L0_r700_b4_c2_rep0.json,1.127665989344619,
+E2,slo_slo_L0_r700_b8_c2_rep4.json,1.5066406861187167,
+E2,batch_batch_L32_r700_b8_c2_rep3.json,1.2011690705166682,
+E2,fixed32_fixed_L32_r700_b8_c2_rep1.json,1.1546982455975625,
+E2,slo_slo_L0_r700_b4_c2_rep2.json,1.15451039043382,
+E2,rr_rr_L0_r700_b8_c2_rep0.json,1.177564286051317,
+E2,fixed8_fixed_L8_r700_b4_c2_rep1.json,1.1594863012505545,
+E2,rr_rr_L0_r700_b1_c2_rep2.json,1.1510663344171963,
+E2,rr_rr_L0_r700_b2_c2_rep0.json,1.1326880254974514,
+E2,ll_ll_L0_r700_b4_c2_rep3.json,1.1561544438130251,
+E2,sync_sync_L0_r700_b1_c2_rep4.json,1.1494353019155468,
+E2,fixed32_fixed_L32_r700_b2_c2_rep1.json,1.3110060972983968,
+E2,batch_batch_L32_r700_b2_c2_rep3.json,1.224152816858198,
+E2,batch_batch_L32_r700_b1_c2_rep1.json,1.20437911843511,
+E2,slo_slo_L0_r700_b2_c2_rep4.json,1.1630031548867144,
+E2,fixed32_fixed_L32_r700_b1_c2_rep3.json,1.179682441021388,
+E2,rr_rr_L0_r700_b4_c2_rep1.json,1.2216226099178764,
+E2,fixed8_fixed_L8_r700_b8_c2_rep0.json,1.1726608523011848,
+E2,batch_batch_L32_r700_b8_c2_rep4.json,1.1447721694407085,
+E2,slo_slo_L0_r700_b8_c2_rep3.json,1.1440165578463446,
+E2,fixed32_fixed_L32_r700_b4_c2_rep0.json,1.166360985227855,
+E2,batch_batch_L32_r700_b4_c2_rep2.json,1.167331327243562,
+E2,fixed16_fixed_L16_r700_b8_c2_rep0.json,1.194212474172918,
+E2,ll_ll_L0_r700_b1_c2_rep0.json,1.1292997053797935,
+E2,sync_sync_L0_r700_b8_c2_rep1.json,1.1793130815211974,
+E2,ll_ll_L0_r700_b2_c2_rep2.json,1.1490688030181153,
+E2,sync_sync_L0_r700_b8_c2_rep0.json,1.1553776073529543,
+E2,ll_ll_L0_r700_b2_c2_rep3.json,1.1879661958941568,
+E2,ll_ll_L0_r700_b1_c2_rep1.json,1.1834918860973032,
+E2,fixed16_fixed_L16_r700_b8_c2_rep1.json,1.2689888443764272,
+E2,fixed32_fixed_L32_r700_b4_c2_rep1.json,1.2812926651562166,
+E2,batch_batch_L32_r700_b4_c2_rep3.json,1.1704644036074807,
+E2,slo_slo_L0_r700_b8_c2_rep2.json,1.117499161517485,
+E2,slo_slo_L0_r700_b4_c2_rep4.json,1.1630292549250412,
+E2,rr_rr_L0_r700_b4_c2_rep0.json,1.3584827923780987,
+E2,fixed8_fixed_L8_r700_b8_c2_rep1.json,1.1627707268827727,
+E2,batch_batch_L32_r700_b1_c2_rep0.json,1.3163742780903154,
+E2,fixed32_fixed_L32_r700_b1_c2_rep2.json,1.1642642598623372,
+E2,fixed32_fixed_L32_r700_b2_c2_rep0.json,1.138339455249127,
+E2,batch_batch_L32_r700_b2_c2_rep2.json,1.1704029533166314,
+E2,fixed16_fixed_L16_r700_b1_c2_rep4.json,1.3812218121330493,
+E2,ll_ll_L0_r700_b8_c2_rep4.json,1.131204892737701,
+E2,ll_ll_L0_r700_b4_c2_rep2.json,1.1906989405722377,
+E2,fixed8_fixed_L8_r700_b1_c2_rep4.json,1.1538981604044118,
+E2,rr_rr_L0_r700_b2_c2_rep1.json,1.2080983734166018,
+E2,rr_rr_L0_r700_b1_c2_rep3.json,1.1560840548526519,
+E3,fixed16_fixed_L16_r800_b4_c2_rep0.json,1.233810358518551,
+E3,slo_nopred_slo_nopred_L0_r800_b4_c2_rep4.json,1.1406208247949263,
+E3,slo_noadapt_slo_noadapt_L0_r800_b4_c2_rep2.json,1.0895177296228642,
+E3,slo_slo_L0_r800_b4_c2_rep3.json,1.1591626311838061,
+E3,slo_fifo_slo_fifo_L0_r800_b4_c2_rep1.json,1.1946752566665264,
+E3,slo_noadm_slo_noadm_L0_r800_b4_c2_rep0.json,1.0966754533184948,
+E3,slo_nothreads_slo_nothreads_L0_r800_b4_c2_rep4.json,1.179688186956867,
+E3,slo_noise1.0_slo_L0_r800_b4_c2_rep1.json,1.1274287792287296,
+E3,slo_noise1.0_slo_L0_r800_b4_c2_rep0.json,1.217170174099705,
+E3,slo_nothreads_slo_nothreads_L0_r800_b4_c2_rep5.json,1.1578432459398622,
+E3,slo_noadm_slo_noadm_L0_r800_b4_c2_rep1.json,1.2255505289350836,
+E3,slo_fifo_slo_fifo_L0_r800_b4_c2_rep0.json,1.1822318462050747,
+E3,slo_noadapt_slo_noadapt_L0_r800_b4_c2_rep3.json,1.250764885271346,
+E3,slo_slo_L0_r800_b4_c2_rep2.json,1.0757413334641106,
+E3,slo_nopred_slo_nopred_L0_r800_b4_c2_rep5.json,1.2578397287499823,
+E3,fixed16_fixed_L16_r800_b4_c2_rep1.json,1.2292430850802007,
+E3,slo_nothreads_slo_nothreads_L0_r800_b4_c2_rep2.json,1.168734973829109,
+E3,slo_oracle_slo_oracle_L0_r800_b4_c2_rep0.json,1.2255637907242403,
+E3,slo_noise0.5_slo_L0_r800_b4_c2_rep1.json,1.2223868892035874,
+E3,slo_nopred_slo_nopred_L0_r800_b4_c2_rep2.json,1.336716192969305,
+E3,slo_slo_L0_r800_b4_c2_rep5.json,1.2155847712404382,
+E3,slo_noadapt_slo_noadapt_L0_r800_b4_c2_rep4.json,1.1353047795776836,
+E3,slo_slo_L0_r800_b4_c2_rep4.json,1.134672746914677,
+E3,slo_noadapt_slo_noadapt_L0_r800_b4_c2_rep5.json,1.1751861553481429,
+E3,slo_nopred_slo_nopred_L0_r800_b4_c2_rep3.json,1.1464068954533917,
+E3,slo_noise0.5_slo_L0_r800_b4_c2_rep0.json,1.2211726411605992,
+E3,slo_oracle_slo_oracle_L0_r800_b4_c2_rep1.json,1.1024825860471028,
+E3,slo_nothreads_slo_nothreads_L0_r800_b4_c2_rep3.json,1.1963023023358987,
+E3,slo_noise1.0_slo_L0_r800_b4_c2_rep5.json,1.1942486285485472,
+E3,slo_nothreads_slo_nothreads_L0_r800_b4_c2_rep0.json,1.2150184987480561,
+E3,slo_noadm_slo_noadm_L0_r800_b4_c2_rep4.json,1.1648298437069506,
+E3,slo_fifo_slo_fifo_L0_r800_b4_c2_rep5.json,1.1288430231674682,
+E3,slo_nopred_slo_nopred_L0_r800_b4_c2_rep0.json,1.2132231842320624,
+E3,fixed16_fixed_L16_r800_b4_c2_rep4.json,1.1358918072842226,
+E3,slo_noise0.5_slo_L0_r800_b4_c2_rep3.json,1.1936497201521115,
+E3,slo_oracle_slo_oracle_L0_r800_b4_c2_rep2.json,1.1823981713056664,
+E3,slo_oracle_slo_oracle_L0_r800_b4_c2_rep3.json,1.2071313667135175,
+E3,slo_noise0.5_slo_L0_r800_b4_c2_rep2.json,1.121006632655723,
+E3,fixed16_fixed_L16_r800_b4_c2_rep5.json,1.1434951371510467,
+E3,slo_nopred_slo_nopred_L0_r800_b4_c2_rep1.json,1.1164821574088646,
+E3,slo_fifo_slo_fifo_L0_r800_b4_c2_rep4.json,1.1515318260028125,
+E3,slo_noadm_slo_noadm_L0_r800_b4_c2_rep5.json,1.3003142020705818,
+E3,slo_nothreads_slo_nothreads_L0_r800_b4_c2_rep1.json,1.1240059847102035,
+E3,slo_noise1.0_slo_L0_r800_b4_c2_rep4.json,1.2214019255318724,
+E3,slo_slo_L0_r800_b4_c2_rep1.json,1.2620540535278348,
+E3,slo_noadapt_slo_noadapt_L0_r800_b4_c2_rep0.json,1.12290168030149,
+E3,fixed16_fixed_L16_r800_b4_c2_rep2.json,1.1000429470511754,
+E3,slo_noise0.5_slo_L0_r800_b4_c2_rep5.json,1.3034213605894098,
+E3,slo_oracle_slo_oracle_L0_r800_b4_c2_rep4.json,1.1639760352471398,
+E3,slo_noise1.0_slo_L0_r800_b4_c2_rep3.json,1.3448506807427267,
+E3,slo_noadm_slo_noadm_L0_r800_b4_c2_rep2.json,1.4260547724320525,
+E3,slo_fifo_slo_fifo_L0_r800_b4_c2_rep3.json,1.194340801945991,
+E3,slo_fifo_slo_fifo_L0_r800_b4_c2_rep2.json,1.0779409842031282,
+E3,slo_noadm_slo_noadm_L0_r800_b4_c2_rep3.json,1.1614674117951131,
+E3,slo_noise1.0_slo_L0_r800_b4_c2_rep2.json,1.1875935421508408,
+E3,slo_oracle_slo_oracle_L0_r800_b4_c2_rep5.json,1.1900301394491106,
+E3,slo_noise0.5_slo_L0_r800_b4_c2_rep4.json,1.185105492758728,
+E3,fixed16_fixed_L16_r800_b4_c2_rep3.json,1.354613973823992,
+E3,slo_slo_L0_r800_b4_c2_rep0.json,1.2032563177464044,
+E3,slo_noadapt_slo_noadapt_L0_r800_b4_c2_rep1.json,1.2464906432851386,
+E4,sync_sync_L0_r1250_b4_c3_rep0.json,1.1484844067207192,
+E4,fixed16_fixed_L16_r800_b4_c2_rep0.json,1.2249690407416127,
+E4,sync_sync_L0_r800_b4_c2_rep1.json,1.1612195608749716,
+E4,sync_sync_L0_r1700_b4_c4_rep0.json,1.247669850102289,
+E4,slo_slo_L0_r1250_b4_c3_rep0.json,1.3055580253286398,
+E4,batch_batch_L32_r1700_b4_c4_rep1.json,1.267976843449044,
+E4,slo_slo_L0_r1700_b4_c4_rep0.json,1.2427870374679792,
+E4,batch_batch_L32_r1250_b4_c3_rep1.json,1.1930958320222311,
+E4,batch_batch_L32_r1250_b4_c3_rep0.json,1.2504727626681331,
+E4,slo_slo_L0_r1700_b4_c4_rep1.json,1.2404131738096367,
+E4,batch_batch_L32_r1700_b4_c4_rep0.json,1.261979128690013,
+E4,slo_slo_L0_r1250_b4_c3_rep1.json,1.1355734269652016,
+E4,sync_sync_L0_r1700_b4_c4_rep1.json,1.2018424939923675,
+E4,slo_slo_L0_r800_b4_c2_rep2.json,1.1272541010217896,
+E4,sync_sync_L0_r800_b4_c2_rep0.json,1.1584531842614991,
+E4,fixed16_fixed_L16_r800_b4_c2_rep1.json,1.1601413018478337,
+E4,sync_sync_L0_r1250_b4_c3_rep1.json,1.173308510751807,
+E4,batch_batch_L32_r800_b4_c2_rep2.json,1.1615436269982315,
+E4,fixed32_fixed_L32_r800_b4_c2_rep0.json,1.0968585045932218,
+E4,fixed32_fixed_L32_r800_b4_c2_rep1.json,1.1250306750714154,
+E4,fixed32_fixed_L32_r1700_b4_c4_rep2.json,1.1569953104518222,
+E4,fixed16_fixed_L16_r1700_b4_c4_rep2.json,1.3282622630252365,
+E4,fixed32_fixed_L32_r1250_b4_c3_rep2.json,1.1879477250173096,
+E4,fixed16_fixed_L16_r1250_b4_c3_rep2.json,1.1650750367430986,
+E4,fixed32_fixed_L32_r1700_b4_c4_rep1.json,1.2298050852363838,
+E4,fixed16_fixed_L16_r1700_b4_c4_rep1.json,1.1601204362143576,
+E4,fixed32_fixed_L32_r1250_b4_c3_rep1.json,1.184873822014906,
+E4,fixed16_fixed_L16_r1250_b4_c3_rep1.json,1.1669337882741675,
+E4,fixed32_fixed_L32_r800_b4_c2_rep2.json,1.1563662293697952,
+E4,batch_batch_L32_r800_b4_c2_rep0.json,1.183379698358886,
+E4,batch_batch_L32_r800_b4_c2_rep1.json,1.1596845566199732,
+E4,fixed16_fixed_L16_r1250_b4_c3_rep0.json,1.1560200210381106,
+E4,fixed32_fixed_L32_r1250_b4_c3_rep0.json,1.1795652494055568,
+E4,fixed16_fixed_L16_r1700_b4_c4_rep0.json,1.2122578032431042,
+E4,fixed32_fixed_L32_r1700_b4_c4_rep0.json,1.1701838145708003,
+E4,slo_slo_L0_r800_b4_c2_rep1.json,1.1306063389956442,
+E4,sync_sync_L0_r1700_b4_c4_rep2.json,1.5346100883224225,
+E4,fixed16_fixed_L16_r800_b4_c2_rep2.json,1.165374395500597,
+E4,sync_sync_L0_r1250_b4_c3_rep2.json,1.14960947452591,
+E4,slo_slo_L0_r1700_b4_c4_rep2.json,1.2447586208630395,
+E4,slo_slo_L0_r1250_b4_c3_rep2.json,1.3641550193509233,
+E4,batch_batch_L32_r1700_b4_c4_rep2.json,1.2325256850448842,
+E4,batch_batch_L32_r1250_b4_c3_rep2.json,1.22417685080305,
+E4,sync_sync_L0_r800_b4_c2_rep2.json,1.1665657097523343,
+E4,slo_slo_L0_r800_b4_c2_rep0.json,1.1394741800154429,
+E1,sync_sync_L0_r1300_b1_c2_rep3.json,1.1959385687289237,
+E1,fixed8_fixed_L8_r400_b1_c2_rep0.json,1.1397168120088386,
+E1,sync_sync_L0_r400_b1_c2_rep1.json,1.133428222076478,
+E1,rr_rr_L0_r1300_b1_c2_rep1.json,1.0988360937322301,
+E1,fixed16_fixed_L16_r400_b1_c2_rep0.json,1.1386888262149766,
+E1,slo_slo_L0_r400_b1_c2_rep3.json,1.24907422975476,
+E1,ll_ll_L0_r600_b1_c2_rep3.json,1.20349842609669,
+E1,ll_ll_L0_r1000_b1_c2_rep2.json,1.2076198594354588,
+E1,fixed8_fixed_L8_r800_b1_c2_rep3.json,1.2007284422719264,
+E1,rr_rr_L0_r600_b1_c2_rep1.json,1.087394460008927,
+E1,slo_slo_L0_r1300_b1_c2_rep3.json,1.2062751200926611,
+E1,fixed8_fixed_L8_r1000_b1_c2_rep2.json,1.1706775888276235,
+E1,fixed16_fixed_L16_r1000_b1_c2_rep1.json,1.1220994252251981,
+E1,batch_batch_L32_r1300_b1_c2_rep2.json,1.1630635290069262,
+E1,slo_slo_L0_r800_b1_c2_rep0.json,1.1085104195341051,
+E1,fixed32_fixed_L32_r1000_b1_c2_rep1.json,1.0959326536156868,
+E1,fixed16_fixed_L16_r800_b1_c2_rep3.json,1.1930155163982101,
+E1,batch_batch_L32_r600_b1_c2_rep2.json,1.0982209244655727,
+E1,fixed32_fixed_L32_r600_b1_c2_rep0.json,1.0912668333363689,
+E1,sync_sync_L0_r800_b1_c2_rep2.json,1.2084244137184048,
+E1,sync_sync_L0_r800_b1_c2_rep3.json,1.183902946752912,
+E1,batch_batch_L32_r600_b1_c2_rep3.json,1.2349439792790156,
+E1,fixed32_fixed_L32_r600_b1_c2_rep1.json,1.1107936288266633,
+E1,fixed16_fixed_L16_r800_b1_c2_rep2.json,1.23397207221349,
+E1,fixed32_fixed_L32_r1000_b1_c2_rep0.json,1.0895350981585066,
+E1,batch_batch_L32_r1300_b1_c2_rep3.json,1.2667978426041162,
+E1,slo_slo_L0_r800_b1_c2_rep1.json,1.1199418287788525,
+E1,fixed16_fixed_L16_r1000_b1_c2_rep0.json,1.099971871068915,
+E1,fixed8_fixed_L8_r1000_b1_c2_rep3.json,1.1936938417193557,
+E1,slo_slo_L0_r1300_b1_c2_rep2.json,1.2322441334543854,
+E1,rr_rr_L0_r600_b1_c2_rep0.json,1.1046033732649079,
+E1,fixed8_fixed_L8_r800_b1_c2_rep2.json,1.211823099503172,
+E1,ll_ll_L0_r1000_b1_c2_rep3.json,1.2045910648209122,
+E1,ll_ll_L0_r600_b1_c2_rep2.json,1.1608383668262596,
+E1,slo_slo_L0_r400_b1_c2_rep2.json,1.1242222616475859,
+E1,rr_rr_L0_r1300_b1_c2_rep0.json,1.144526449625185,
+E1,fixed16_fixed_L16_r400_b1_c2_rep1.json,1.1302494180931133,
+E1,sync_sync_L0_r400_b1_c2_rep0.json,1.0861650645527248,
+E1,fixed8_fixed_L8_r400_b1_c2_rep1.json,1.1293535300186122,
+E1,sync_sync_L0_r1300_b1_c2_rep2.json,1.208925575037911,
+E1,fixed32_fixed_L32_r1300_b1_c2_rep0.json,1.142172825847264,
+E1,rr_rr_L0_r800_b1_c2_rep2.json,1.1289175682114108,
+E1,batch_batch_L32_r1000_b1_c2_rep3.json,1.2458370997779087,
+E1,fixed16_fixed_L16_r1300_b1_c2_rep0.json,1.1050559233806236,
+E1,fixed8_fixed_L8_r600_b1_c2_rep0.json,1.0879138137528672,
+E1,fixed32_fixed_L32_r800_b1_c2_rep3.json,1.1924404891157816,
+E1,slo_slo_L0_r1000_b1_c2_rep2.json,1.1898459099094376,
+E1,batch_batch_L32_r800_b1_c2_rep1.json,1.130099874122469,
+E1,sync_sync_L0_r600_b1_c2_rep1.json,1.1372044238574741,
+E1,fixed8_fixed_L8_r1300_b1_c2_rep3.json,1.2065225711626575,
+E1,fixed16_fixed_L16_r600_b1_c2_rep0.json,1.0720625006935274,
+E1,ll_ll_L0_r400_b1_c2_rep3.json,1.1812339496457378,
+E1,slo_slo_L0_r600_b1_c2_rep3.json,1.2048433043724103,
+E1,ll_ll_L0_r1300_b1_c2_rep3.json,1.2146900358338553,
+E1,rr_rr_L0_r1000_b1_c2_rep0.json,1.1761930946045296,
+E1,rr_rr_L0_r400_b1_c2_rep1.json,1.1143850297609097,
+E1,ll_ll_L0_r800_b1_c2_rep0.json,1.158958543920513,
+E1,sync_sync_L0_r1000_b1_c2_rep2.json,1.1845771176045032,
+E1,fixed32_fixed_L32_r400_b1_c2_rep0.json,1.1352643080118374,
+E1,batch_batch_L32_r400_b1_c2_rep2.json,1.1186351055811423,
+E1,fixed32_fixed_L32_r400_b1_c2_rep1.json,1.130245312844878,
+E1,batch_batch_L32_r400_b1_c2_rep3.json,1.237706106162738,
+E1,sync_sync_L0_r1000_b1_c2_rep3.json,1.1844368450524119,
+E1,ll_ll_L0_r800_b1_c2_rep1.json,1.139521645290002,
+E1,rr_rr_L0_r400_b1_c2_rep0.json,1.0864918692801255,
+E1,rr_rr_L0_r1000_b1_c2_rep1.json,1.1026518148294908,
+E1,ll_ll_L0_r1300_b1_c2_rep2.json,1.0909126146959955,
+E1,slo_slo_L0_r600_b1_c2_rep2.json,1.1358105566087433,
+E1,ll_ll_L0_r400_b1_c2_rep2.json,1.1095750454689903,
+E1,fixed16_fixed_L16_r600_b1_c2_rep1.json,1.1167530124796774,
+E1,sync_sync_L0_r600_b1_c2_rep0.json,1.1400619629335913,
+E1,fixed8_fixed_L8_r1300_b1_c2_rep2.json,1.1012655499559516,
+E1,fixed32_fixed_L32_r800_b1_c2_rep2.json,1.2400301348806873,
+E1,slo_slo_L0_r1000_b1_c2_rep3.json,1.2038910165417582,
+E1,batch_batch_L32_r800_b1_c2_rep0.json,1.1114442379236946,
+E1,fixed8_fixed_L8_r600_b1_c2_rep1.json,1.1068082116409577,
+E1,fixed16_fixed_L16_r1300_b1_c2_rep1.json,1.0940361478966991,
+E1,batch_batch_L32_r1000_b1_c2_rep2.json,1.2796268657180714,
+E1,rr_rr_L0_r800_b1_c2_rep3.json,1.200065340596924,
+E1,fixed32_fixed_L32_r1300_b1_c2_rep1.json,1.0909884686675504,
+E1,slo_slo_L0_r600_b1_c2_rep1.json,1.1582527938480913,
+E1,ll_ll_L0_r400_b1_c2_rep1.json,1.1196857699987504,
+E1,fixed16_fixed_L16_r600_b1_c2_rep2.json,1.0920328256208842,
+E1,fixed8_fixed_L8_r1300_b1_c2_rep1.json,1.1207250594643996,
+E1,sync_sync_L0_r600_b1_c2_rep3.json,1.2138071238087262,
+E1,batch_batch_L32_r800_b1_c2_rep3.json,1.2446084417067764,
+E1,slo_slo_L0_r1000_b1_c2_rep0.json,1.15124096985558,
+E1,fixed32_fixed_L32_r800_b1_c2_rep1.json,1.1134430572388248,
+E1,fixed8_fixed_L8_r600_b1_c2_rep2.json,1.093647788538121,
+E1,fixed16_fixed_L16_r1300_b1_c2_rep2.json,1.222980106092633,
+E1,batch_batch_L32_r1000_b1_c2_rep1.json,1.1374698264940053,
+E1,rr_rr_L0_r800_b1_c2_rep0.json,1.1052001758190761,
+E1,fixed32_fixed_L32_r1300_b1_c2_rep2.json,1.2082630168949777,
+E1,batch_batch_L32_r400_b1_c2_rep0.json,1.1014584652735575,
+E1,fixed32_fixed_L32_r400_b1_c2_rep2.json,1.1137576765501933,
+E1,sync_sync_L0_r1000_b1_c2_rep0.json,1.1515515091479658,
+E1,ll_ll_L0_r800_b1_c2_rep2.json,1.1502420994545668,
+E1,rr_rr_L0_r400_b1_c2_rep3.json,1.2017470635964014,
+E1,rr_rr_L0_r1000_b1_c2_rep2.json,1.2109115702934592,
+E1,ll_ll_L0_r1300_b1_c2_rep1.json,1.1074973881788737,
+E1,ll_ll_L0_r1300_b1_c2_rep0.json,1.1071230813850828,
+E1,rr_rr_L0_r1000_b1_c2_rep3.json,1.2113274792581887,
+E1,rr_rr_L0_r400_b1_c2_rep2.json,1.1059504341427109,
+E1,ll_ll_L0_r800_b1_c2_rep3.json,1.2023073365318309,
+E1,sync_sync_L0_r1000_b1_c2_rep1.json,1.0940855444249875,
+E1,batch_batch_L32_r400_b1_c2_rep1.json,1.1641875220533904,
+E1,fixed32_fixed_L32_r400_b1_c2_rep3.json,1.1954821389578125,
+E1,fixed32_fixed_L32_r1300_b1_c2_rep3.json,1.1983489421521025,
+E1,rr_rr_L0_r800_b1_c2_rep1.json,1.1147873540946254,
+E1,batch_batch_L32_r1000_b1_c2_rep0.json,1.1199067858619307,
+E1,fixed16_fixed_L16_r1300_b1_c2_rep3.json,1.1870580707125133,
+E1,fixed8_fixed_L8_r600_b1_c2_rep3.json,1.1850496864540547,
+E1,batch_batch_L32_r800_b1_c2_rep2.json,1.1818042823394812,
+E1,slo_slo_L0_r1000_b1_c2_rep1.json,1.1006834338419829,
+E1,fixed32_fixed_L32_r800_b1_c2_rep0.json,1.170036908658091,
+E1,fixed8_fixed_L8_r1300_b1_c2_rep0.json,1.1136727170567113,
+E1,sync_sync_L0_r600_b1_c2_rep2.json,1.1983966556469623,
+E1,fixed16_fixed_L16_r600_b1_c2_rep3.json,1.1839103807262297,
+E1,ll_ll_L0_r400_b1_c2_rep0.json,1.0783035649555959,
+E1,slo_slo_L0_r600_b1_c2_rep0.json,1.1046139662210348,
+E1,ll_ll_L0_r1000_b1_c2_rep0.json,1.1387709858493775,
+E1,ll_ll_L0_r600_b1_c2_rep1.json,1.1291997048633338,
+E1,slo_slo_L0_r400_b1_c2_rep1.json,1.1481553430090212,
+E1,fixed16_fixed_L16_r400_b1_c2_rep2.json,1.1240253549730064,
+E1,rr_rr_L0_r1300_b1_c2_rep3.json,1.1909838132491428,
+E1,sync_sync_L0_r400_b1_c2_rep3.json,1.2166815910972408,
+E1,fixed8_fixed_L8_r400_b1_c2_rep2.json,1.120329963435236,
+E1,sync_sync_L0_r1300_b1_c2_rep1.json,1.0961011663880686,
+E1,sync_sync_L0_r800_b1_c2_rep0.json,1.1133468741001227,
+E1,fixed32_fixed_L32_r600_b1_c2_rep2.json,1.080319959694161,
+E1,batch_batch_L32_r600_b1_c2_rep0.json,1.139675034065791,
+E1,fixed16_fixed_L16_r800_b1_c2_rep1.json,1.0950772323411297,
+E1,fixed32_fixed_L32_r1000_b1_c2_rep3.json,1.2172242329754575,
+E1,slo_slo_L0_r800_b1_c2_rep2.json,1.2455831856753679,
+E1,batch_batch_L32_r1300_b1_c2_rep0.json,1.1894557450603527,
+E1,fixed16_fixed_L16_r1000_b1_c2_rep3.json,1.2047301040069798,
+E1,fixed8_fixed_L8_r1000_b1_c2_rep0.json,1.1340102023609897,
+E1,slo_slo_L0_r1300_b1_c2_rep1.json,1.0967187637323592,
+E1,rr_rr_L0_r600_b1_c2_rep3.json,1.187498071337728,
+E1,fixed8_fixed_L8_r800_b1_c2_rep1.json,1.1217344509962923,
+E1,fixed8_fixed_L8_r800_b1_c2_rep0.json,1.1450784903437405,
+E1,rr_rr_L0_r600_b1_c2_rep2.json,1.1203046331499602,
+E1,slo_slo_L0_r1300_b1_c2_rep0.json,1.1101528729811874,
+E1,fixed8_fixed_L8_r1000_b1_c2_rep1.json,1.096892292177905,
+E1,fixed16_fixed_L16_r1000_b1_c2_rep2.json,1.2131635163297856,
+E1,slo_slo_L0_r800_b1_c2_rep3.json,1.2007581808879277,
+E1,batch_batch_L32_r1300_b1_c2_rep1.json,1.1397394401154484,
+E1,fixed32_fixed_L32_r1000_b1_c2_rep2.json,1.1768497337031028,
+E1,fixed16_fixed_L16_r800_b1_c2_rep0.json,1.1542499550823182,
+E1,fixed32_fixed_L32_r600_b1_c2_rep3.json,1.1736646494353802,
+E1,batch_batch_L32_r600_b1_c2_rep1.json,1.1219519166487553,
+E1,sync_sync_L0_r800_b1_c2_rep1.json,1.0957138641703976,
+E1,sync_sync_L0_r1300_b1_c2_rep0.json,1.1051393411658559,
+E1,fixed8_fixed_L8_r400_b1_c2_rep3.json,1.223520513361438,
+E1,sync_sync_L0_r400_b1_c2_rep2.json,1.1223385218881665,
+E1,fixed16_fixed_L16_r400_b1_c2_rep3.json,1.1848490910171374,
+E1,rr_rr_L0_r1300_b1_c2_rep2.json,1.2129194344962075,
+E1,slo_slo_L0_r400_b1_c2_rep0.json,1.1358770307655246,
+E1,ll_ll_L0_r600_b1_c2_rep0.json,1.0838475532415988,
+E1,ll_ll_L0_r1000_b1_c2_rep1.json,1.0965302583859584,
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep4.json,4.560710372118816,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r700_b4_c2_rep4.json,4.7789125953806035,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r1000_b1_c2_rep1.json,4.700045651418316,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep3.json,4.7586940766724215,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep1.json,4.844931339716033,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r1000_b1_c2_rep4.json,4.6390979095555736,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep0.json,1.092803644396921,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep0.json,1.09058878178105,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep7.json,1.2064776623171733,Now drawing from 'AC Power'
+E6,fixed8_fixed_L8_r1000_b1_c2_rep2.json,4.719857275639839,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep6.json,6.161488204010341,Now drawing from 'AC Power'
+E6,slo_slo_L0_r1000_b1_c2_rep4.json,4.665114144097643,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep7.json,1.138657219522718,Now drawing from 'AC Power'
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep0.json,1.0970358771262962,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep1.json,4.678959082103499,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep1.json,4.686857487519895,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep4.json,4.821197587771016,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r700_b4_c2_rep0.json,1.096788228723808,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r700_b4_c2_rep4.json,4.8039431615907695,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep4.json,4.51754588015425,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep5.json,4.661424153491192,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r700_b4_c2_rep1.json,4.667168261778064,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r700_b4_c2_rep5.json,4.739641411719498,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep5.json,4.819093262480723,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep0.json,1.0902605309502136,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep0.json,5.070407116809325,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep1.json,4.675127847807501,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep6.json,4.475547218383715,Now drawing from 'Battery Po
+E6,slo_slo_L0_r1000_b1_c2_rep5.json,4.553331188653214,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep6.json,5.169775006899665,Now drawing from 'AC Power'
+E6,fixed8_fixed_L8_r1000_b1_c2_rep3.json,4.6325277804603875,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep7.json,1.1679849576044021,Now drawing from 'AC Power'
+E6,fixed3_fixed_L3_r700_b4_c2_rep1.json,4.71706924873016,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep1.json,4.409997583905759,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r1000_b1_c2_rep5.json,4.659969108819865,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep0.json,1.0878703929335343,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep2.json,4.790449655450008,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r1000_b1_c2_rep0.json,4.848583985663227,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r700_b4_c2_rep5.json,4.751832412212941,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep5.json,4.710172859729048,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep7.json,1.1555587744726026,Now drawing from 'AC Power'
+E6,fixed4_fixed_L4_r1000_b1_c2_rep2.json,4.84529966397341,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep6.json,4.684269574589246,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep6.json,5.609702743082072,Now drawing from 'AC Power'
+E6,slo_slo_L0_r700_b4_c2_rep1.json,4.25721574042899,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r1000_b1_c2_rep4.json,4.751462967839981,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep0.json,1.0897069675661164,Now drawing from 'Battery Po
+E6,slo_slo_L0_r1000_b1_c2_rep2.json,4.550913148478898,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep1.json,4.575722921816798,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep6.json,5.131944655438328,Now drawing from 'AC Power'
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep7.json,1.1724932086067152,Now drawing from 'AC Power'
+E6,fixed3_fixed_L3_r1000_b1_c2_rep7.json,1.1346498387876447,Now drawing from 'AC Power'
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep2.json,4.841214528684383,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r700_b4_c2_rep2.json,4.667726434989806,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r700_b4_c2_rep6.json,4.757549623529852,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep2.json,4.727178097215766,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep2.json,4.7626432405918235,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r700_b4_c2_rep2.json,4.774538551503101,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r1000_b1_c2_rep7.json,1.127176073195645,Now drawing from 'AC Power'
+E6,fixed2_fixed_L2_r1000_b1_c2_rep5.json,4.716841477252089,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep4.json,4.704276094785719,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r1000_b1_c2_rep6.json,1.184928087712273,Now drawing from 'AC Power'
+E6,fixed4_fixed_L4_r700_b4_c2_rep3.json,4.845451352854329,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep3.json,4.687038813440862,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep3.json,4.775518153604626,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r700_b4_c2_rep3.json,4.8214099145062175,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r700_b4_c2_rep7.json,1.2050684025481255,Now drawing from 'AC Power'
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep3.json,4.805985412035428,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep6.json,4.854880274081502,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep6.json,5.831181889930374,Now drawing from 'AC Power'
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep7.json,1.1477776380642961,Now drawing from 'AC Power'
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep0.json,1.0873553779338128,Now drawing from 'Battery Po
+E6,slo_slo_L0_r1000_b1_c2_rep3.json,4.5096585532310485,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep0.json,1.0967635504195932,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r1000_b1_c2_rep5.json,4.548581608778614,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep1.json,4.654059216650112,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep7.json,1.1323267281535978,Now drawing from 'AC Power'
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep7.json,1.1499219866794612,Now drawing from 'AC Power'
+E6,fixed4_fixed_L4_r1000_b1_c2_rep3.json,4.6788085399068855,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep6.json,4.707166504733928,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep0.json,1.0923148261973377,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r700_b4_c2_rep4.json,4.655295216637348,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r700_b4_c2_rep0.json,1.0961593364579039,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep0.json,1.0948253488531443,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep5.json,4.832439049703017,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep5.json,4.781905930752322,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep4.json,4.490408286230945,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep3.json,4.512177375640139,Now drawing from 'Battery Po
+E6,slo_slo_L0_r1000_b1_c2_rep0.json,4.611937756078589,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep2.json,4.696853695851297,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep3.json,4.652455224064035,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r1000_b1_c2_rep6.json,1.1341732464861123,Now drawing from 'AC Power'
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep4.json,4.578440496590659,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep4.json,4.702669783907719,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r1000_b1_c2_rep0.json,4.795531171412546,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep5.json,4.689422844059777,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep7.json,1.1424622140790737,Now drawing from 'AC Power'
+E6,fixed6_fixed_L6_r1000_b1_c2_rep5.json,4.835244822621082,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r700_b4_c2_rep0.json,1.0899896445752288,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep0.json,4.7069462905672665,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep1.json,4.7581757822670765,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r700_b4_c2_rep1.json,4.709328790509291,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r1000_b1_c2_rep4.json,4.601234382712768,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep6.json,5.562199702815332,Now drawing from 'AC Power'
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep4.json,4.543235653283876,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r1000_b1_c2_rep1.json,4.761360261963637,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep5.json,4.442927311313566,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep5.json,4.644517977413864,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep3.json,4.77865239918587,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep2.json,4.321389904339378,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r1000_b1_c2_rep7.json,1.1607599406368174,Now drawing from 'AC Power'
+E6,slo_slo_L0_r1000_b1_c2_rep1.json,4.595509259688489,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep2.json,4.618272438284175,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep5.json,4.678329258479778,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep4.json,4.759369404872233,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep4.json,4.7960687872612295,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep1.json,4.847147140951813,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r700_b4_c2_rep5.json,4.844693520085784,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r700_b4_c2_rep1.json,4.749191614908536,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep1.json,4.708372904242257,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep1.json,4.839766595412791,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r1000_b1_c2_rep3.json,4.8357594489790925,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r700_b4_c2_rep6.json,4.823089363811175,Now drawing from 'AC Power'
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep6.json,1.1235313017314201,Now drawing from 'AC Power'
+E6,fixed6_fixed_L6_r700_b4_c2_rep6.json,7.955752913676982,Now drawing from 'AC Power'
+E6,fixed8_fixed_L8_r700_b4_c2_rep6.json,9.193050151598888,Now drawing from 'AC Power'
+E6,fixed2_fixed_L2_r700_b4_c2_rep2.json,4.5800561567692055,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep6.json,6.756330820058055,Now drawing from 'AC Power'
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep3.json,4.76163945773163,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep3.json,4.663012460602985,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep2.json,4.751107111851555,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep5.json,4.36591853740684,Now drawing from 'Battery Po
+E6,slo_slo_L0_r1000_b1_c2_rep6.json,1.2135618145692562,Now drawing from 'AC Power'
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep4.json,4.7733527262912325,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep5.json,4.4537136161152056,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r1000_b1_c2_rep0.json,4.801343754337862,Now drawing from 'Battery Po
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep2.json,4.413728339600235,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep2.json,4.775461895734922,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r1000_b1_c2_rep6.json,1.4024567361762932,Now drawing from 'AC Power'
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep3.json,4.78024970559485,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r700_b4_c2_rep2.json,4.656291450192436,Now drawing from 'Battery Po
+E6,fixed4_fixed_L4_r1000_b1_c2_rep7.json,1.164471934469268,Now drawing from 'AC Power'
+E6,fifo_drop_fifo_drop_L0_r1000_b1_c2_rep3.json,4.412630475567888,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r700_b4_c2_rep3.json,4.572272429647674,Now drawing from 'Battery Po
+E6,edf_drop_edf_drop_L0_r1000_b1_c2_rep5.json,4.8670621580652496,Now drawing from 'Battery Po
+E6,slo_slo_L0_r700_b4_c2_rep4.json,4.536596879364459,Now drawing from 'Battery Po
+E6,fixed8_fixed_L8_r1000_b1_c2_rep1.json,4.6942563568003255,Now drawing from 'Battery Po
+E6,slo_slo_L0_r1000_b1_c2_rep7.json,1.177160105277426,Now drawing from 'AC Power'
+E6,fifo_drop_fifo_drop_L0_r700_b4_c2_rep4.json,4.51944373135284,Now drawing from 'Battery Po
+E6,fixed8_drop_fixed_drop_L8_r700_b4_c2_rep3.json,4.6943662437339295,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r700_b4_c2_rep2.json,4.722688719258921,Now drawing from 'Battery Po
+E6,fixed3_fixed_L3_r1000_b1_c2_rep2.json,4.714899741442618,Now drawing from 'Battery Po
+E6,edf_predexp_edf_predexp_L0_r1000_b1_c2_rep7.json,1.2040357372245374,Now drawing from 'AC Power'
+E6,fixed8_fixed_L8_r700_b4_c2_rep7.json,1.1199784263311239,Now drawing from 'AC Power'
+E6,fixed2_fixed_L2_r700_b4_c2_rep3.json,4.837178639942668,Now drawing from 'Battery Po
+E6,fixed6_fixed_L6_r700_b4_c2_rep7.json,1.1238157721850905,Now drawing from 'AC Power'
+E6,fixed8_drop_fixed_drop_L8_r1000_b1_c2_rep7.json,1.1052826513454268,Now drawing from 'AC Power'
+E6,fixed4_fixed_L4_r700_b4_c2_rep7.json,1.1204122967835901,Now drawing from 'AC Power'
+E6,fixed6_fixed_L6_r1000_b1_c2_rep2.json,4.7782728275408894,Now drawing from 'Battery Po
+E6,fixed2_fixed_L2_r1000_b1_c2_rep0.json,5.247225637894834,Now drawing from 'Battery Po

@@ -111,6 +111,23 @@ benchmarks CPU-only ResNet inference across batch sizes and reports that
 running more threads than physical cores causes contention and
 tail-latency degradation \cite{palaniappan_2026}.
 
+\hypertarget{cpu-inference-configuration}{%
+\subsection{CPU inference
+configuration}\label{cpu-inference-configuration}}
+
+The closest work on CPU inference ties execution configuration to a
+latency target. DeepRecSys schedules recommendation inference on CPUs
+and GPUs, choosing between request-level and batch-level parallelism to
+maximise throughput under a latency bound \cite{gupta_2020}. Packrat
+chooses the number of instances, threads per instance and batch split
+for CPU-based DNN serving to minimise latency \cite{bhardwaj_2023}. As
+far as we could determine from their descriptions, neither combines an
+online per-model cost model with deadline-ordered dispatch and early
+expiry of requests predicted to miss; Clockwork and Orloj use
+deadline-ordered queues and execution-time prediction, but on GPUs. This
+is a limited search, and the closest of these should be compared
+directly in future work.
+
 \hypertarget{positioning-and-what-is-not-new}{%
 \subsection{Positioning and what is not
 new}\label{positioning-and-what-is-not-new}}

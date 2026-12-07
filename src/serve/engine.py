@@ -32,6 +32,7 @@ class Cfg:
     limit: int = 0              # max outstanding requests (queued+running); 0 = unlimited
     admission: bool = False     # predicted-feasibility admission control
     expire: bool = False        # drop queued requests that can no longer meet deadline
+    expire_mode: str = "pred"   # pred: predicted-infeasible | drop: deadline already passed (no predictor)
     adapt: bool = False         # AIMD safety factor on predicted completion
     predictor: str = "online"   # online | oracle | none
     thread_budget: bool = False # choose threads per job from free core tokens
@@ -58,6 +59,11 @@ def preset(name, cores, limit=0, **over):
         "ll": dict(mode="push_ll"),
         "slo": dict(discipline="edf", admission=True, expire=True, adapt=True,
                     thread_budget=True, threads=(1, 2, 4)),
+        # E6: deadline-aware baselines that need no cost model
+        "fifo_drop": dict(expire=True, expire_mode="drop"),
+        "fixed_drop": dict(limit=limit, expire=True, expire_mode="drop"),
+        "edf_drop": dict(discipline="edf", expire=True, expire_mode="drop"),
+        "edf_predexp": dict(discipline="edf", expire=True),
         # ablations of the proposed mechanism
         "slo_nopred": dict(predictor="none", discipline="edf", admission=True, expire=True,
                            adapt=True, thread_budget=True, threads=(1, 2, 4)),
@@ -347,7 +353,12 @@ class Engine:
                 if not self.queue:
                     return None
                 r = self.queue.popleft()
-            if cfg.expire and self._warm():
+            if cfg.expire and cfg.expire_mode == "drop":
+                if now > r.deadline:
+                    self.outstanding -= 1
+                    self._finish(r, "expired", r.arrive, now, 0, 1)
+                    continue
+            elif cfg.expire and self._warm():
                 if now + 0.8 * self.pred.predict(r.model, r.size, 1) > r.deadline:
                     self.outstanding -= 1
                     self._finish(r, "expired", r.arrive, now, 0, 1)

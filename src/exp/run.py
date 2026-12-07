@@ -34,6 +34,13 @@ def http(port, path, method="GET"):
     return json.loads(urllib.request.urlopen(req, timeout=60).read())
 
 
+def _power():
+    try:
+        return subprocess.run(['pmset', '-g', 'batt'], capture_output=True, text=True).stdout.splitlines()[0]
+    except Exception:
+        return 'unknown'
+
+
 def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, tag=""):
     """wl: dict(duration, rate, mix, process, burst, mult, tight_mult, tight_frac, seed)"""
     man = json.load(open("models/manifest.json"))
@@ -66,7 +73,7 @@ def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, 
             srv.kill()
     os.makedirs(outdir, exist_ok=True)
     name = f"{tag}{policy}_L{limit}_r{wl['rate']:g}_b{wl.get('burst', 1):g}_c{cores}_rep{rep}.json"
-    out = dict(policy=policy, cores=cores, limit=limit, over=over, wl=wl, rep=rep,
+    out = dict(label=tag.rstrip('_'), power=_power(), policy=policy, cores=cores, limit=limit, over=over, wl=wl, rep=rep,
                client=res, server=dump, wall=(t_end - t_start),
                env=dict(platform=platform.platform(), machine=platform.machine(),
                         python=platform.python_version()))

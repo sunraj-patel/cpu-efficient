@@ -24,6 +24,10 @@ Predicting request cost before execution has recently been studied mainly for LL
 
 Interference and thread oversubscription on shared CPUs have received less attention for inference. Hera characterises how co-located recommendation-model workers on a shared multi-socket CPU server interfere with each other and push queries past their SLA. It selects which model pairs to co-locate and partitions resources within the node \cite{choi_2023}. Roca and Beltran propose a user-space scheduling framework for oversubscribed multi-process workloads and report speedups for multi-process LLaMA-3 inference \cite{roca_2026}. Palaniappan benchmarks CPU-only ResNet inference across batch sizes and reports that running more threads than physical cores causes contention and tail-latency degradation \cite{palaniappan_2026}.
 
+### CPU inference configuration
+
+The closest work on CPU inference ties execution configuration to a latency target. DeepRecSys schedules recommendation inference on CPUs and GPUs, choosing between request-level and batch-level parallelism to maximise throughput under a latency bound \cite{gupta_2020}. Packrat chooses the number of instances, threads per instance and batch split for CPU-based DNN serving to minimise latency \cite{bhardwaj_2023}. As far as we could determine from their descriptions, neither combines an online per-model cost model with deadline-ordered dispatch and early expiry of requests predicted to miss; Clockwork and Orloj use deadline-ordered queues and execution-time prediction, but on GPUs. This is a limited search, and the closest of these should be compared directly in future work.
+
 ### Positioning and what is not new
 
 Each ingredient of our approach has prior art. In a limited search, we did not find a paper that couples per-request cost prediction, deadline-aware admission, and thread budgeting for CPU model endpoints. That absence is weak evidence, because the search was limited, and we treat novelty as an open question to re-check.

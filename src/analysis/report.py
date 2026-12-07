@@ -30,12 +30,14 @@ def load_all():
     rows = []
     for f in glob.glob("results/raw/E*/*.json"):
         exp = f.split("/")[2]
-        lab = os.path.basename(f).split("_")[0] if False else re.match(r"(.+?)_(sync|fixed|batch|rr|ll|slo[a-z_]*)_L", os.path.basename(f)).group(1)
         d = json.load(open(f))
+        lab = d.get("label") or re.match(r"(.+?)_(sync|fixed|batch|rr|ll|slo[a-z_]*)_L", os.path.basename(f)).group(1)
         s = summarize(d)
-        s.update(exp=exp, label=lab, cores=d["cores"], burst=d["wl"].get("burst", 1), file=f)
+        from src.exp.suite import qc_ratio
+        s.update(qc_ratio=qc_ratio(f), exp=exp, label=lab, cores=d["cores"], burst=d["wl"].get("burst", 1), file=f)
         rows.append(s)
     df = pd.DataFrame(rows)
+    df = df[df.get('qc_ratio', 1.0) <= 1.6] if 'qc_ratio' in df else df
     os.makedirs(OUT, exist_ok=True)
     df.to_csv(f"{OUT}/summary.csv", index=False)
     return df
