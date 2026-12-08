@@ -4,3 +4,5 @@ results/raw/
 __pycache__/
 *.pyc
 results_*.log
+results/cluster/
+results/cluster_analysis/results/raw
