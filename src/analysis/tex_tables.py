@@ -1,6 +1,9 @@
 """LaTeX tables for the manuscript, generated from results/*.csv and models/*.json."""
 import json
+import os
 import pandas as pd
+
+TEX_OUT = os.environ.get("CE_TEX_OUT", "paper/tables")
 
 N = {"sync": "Sync FIFO", "fixed8": "Fixed $L{=}8$", "fixed16": "Fixed $L{=}16$", "fixed32": "Fixed $L{=}32$",
      "batch": "Batching", "rr": "Round-robin", "ll": "Least-loaded", "slo": "SLO-aware",
@@ -15,14 +18,14 @@ def ci(r, m, d=2, scale=1.0):
 
 
 def write(name, body):
-    open(f"paper/tables/{name}.tex", "w").write(body)
+    open(f"{TEX_OUT}/{name}.tex", "w").write(body)
 
 
 def tab_e5():
     a = pd.read_csv("results/tables/E5_main.csv")
     rows = []
     for (rate, burst), g in a.groupby(["rate", "burst"]):
-        wl = "Poisson, 1000 req/s" if burst == 1 else "MMPP ($\\times$4), 700 req/s"
+        wl = f"Poisson, {rate:.0f} req/s" if burst == 1 else f"MMPP ($\\times$4), {rate:.0f} req/s"
         for lab in ("sync", "fixed8", "fixed16", "slo"):
             r = g[g.label == lab].iloc[0]
             rows.append(f"{wl} & {N[lab]} & {ci(r, 'good_frac', 3)} & {ci(r, 'goodput_rps', 0)} & {r.reject_frac:.3f} & {r.p99_ms:.0f} \\\\")
@@ -46,13 +49,33 @@ def tab_e3():
 def tab_e1():
     a = pd.read_csv("results/tables/E1_main.csv")
     rows = []
-    for rate in (600, 800, 1000, 1300):
+    rates = sorted(a.rate.unique())
+    for rate in rates[1:]:
         g = a[a.rate == rate]
         for lab in ("sync", "fixed8", "fixed16", "fixed32", "batch", "rr", "ll", "slo"):
             r = g[g.label == lab].iloc[0]
-            rows.append(f"{rate} & {N[lab]} & {r.good_frac:.3f} & {r.goodput_rps:.0f} & {r.reject_frac:.3f} & {r.p99_ms:.0f} & {r.req_per_cpu_s:.0f} \\\\")
+            rows.append(f"{rate:.0f} & {N[lab]} & {r.good_frac:.3f} & {r.goodput_rps:.0f} & {r.reject_frac:.3f} & {r.p99_ms:.0f} & {r.req_per_cpu_s:.0f} \\\\")
         rows.append("\\midrule")
     write("e1", "\\begin{tabular}{rlrrrrr}\\toprule Offered (req/s) & Policy & SLO-met & Goodput & Rejected & P99 (ms) & Req/CPU-s \\\\\\midrule\n" + "\n".join(rows[:-1]) + "\n\\bottomrule\\end{tabular}")
+
+
+def tab_e6():
+    a = pd.read_csv("results/tables/E6_main.csv").sort_values("good_frac")
+    t = pd.read_csv("results/tables/paired_tests.csv")
+    t = t[t.exp == "E6"]
+    wls = sorted(set(t.group), key=lambda g: eval(g)[1])
+    N6 = dict(N, fixed2="Fixed $L{=}2$", fixed3="Fixed $L{=}3$", fixed4="Fixed $L{=}4$", fixed6="Fixed $L{=}6$",
+              fifo_drop="FIFO + drop expired", fixed8_drop="Fixed $L{=}8$ + drop expired", edf_drop="EDF + drop expired",
+              edf_predexp="EDF + predicted expiry only")
+    rows = []
+    for _, r in a.iterrows():
+        l = r.label
+        cells = []
+        for w in wls:
+            x = t[(t.B == l) & (t.group == w)]
+            cells.append("--" if l == "slo" or x.empty else f"{x.iloc[0].mean_diff:+.3f} ($p{{=}}{x.iloc[0].p_wilcoxon:.3f}$)")
+        rows.append(f"{N6.get(l, l) if l != 'slo' else 'Full mechanism'} & {ci(r, 'good_frac', 3)} & {r.reject_frac:.3f} & {r.late_frac:.3f} & {r.p99_ms:.0f} & " + " & ".join(cells) + " \\\\")
+    write("e6", "\\begin{tabular}{lllrrll}\\toprule Policy & SLO-met [95\\% CI, $n{=}16$] & Rejected & Late & P99 (ms) & Full minus policy, Poisson workload & Full minus policy, MMPP workload \\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\\end{tabular}")
 
 
 def tab_models():
@@ -78,5 +101,5 @@ def tab_overhead():
 
 
 if __name__ == "__main__":
-    for f in (tab_e5, tab_e3, tab_e1, tab_models, tab_overhead):
+    for f in (tab_e5, tab_e3, tab_e1, tab_e6, tab_models, tab_overhead):
         f()

@@ -364,65 +364,84 @@ LaTeX Info: Redefining \nameref on input line 9.
 
 [1
 
-] (related_work.tex [2]) [3]
+] (related_work.tex [2] [3])
 File: ../results/figs/fig_architecture.pdf Graphic file (type pdf)
 <use ../results/figs/fig_architecture.pdf>
 File: ../results/figs/fig_control.pdf Graphic file (type pdf)
 <use ../results/figs/fig_control.pdf>
- [4] [5] (tables/models.tex) [6] (tables/e5.tex)
-[7]
-File: ../results/figs/fig_load_sweep.pdf Graphic file (type pdf)
-<use ../results/figs/fig_load_sweep.pdf>
- (tables/e1.tex)
-File: ../results/figs/fig_burst.pdf Graphic file (type pdf)
-<use ../results/figs/fig_burst.pdf>
- [8]
-File: ../results/figs/fig_latency_ecdf.pdf Graphic file (type pdf)
-<use ../results/figs/fig_latency_ecdf.pdf>
- (tables/e3.tex) [9]
-File: ../results/figs/fig_ablation.pdf Graphic file (type pdf)
-<use ../results/figs/fig_ablation.pdf>
-File: ../results/figs/fig_resources.pdf Graphic file (type pdf)
-<use ../results/figs/fig_resources.pdf>
- (tables/overhead.tex)
-Overfull \hbox (33.52052pt too wide) in paragraph at lines 1--110
+ [4] [5] [6]
+Overfull \hbox (27.72755pt too wide) in paragraph at lines 68--76
  [][] 
  []
 
-[10] [11] [12] (main.bbl [13]
-Underfull \hbox (badness 10000) in paragraph at lines 106--111
+(tables/models.tex) [7]
+Overfull \hbox (101.90846pt too wide) in paragraph at lines 96--103
+ [][] 
+ []
+
+(tables/e5.tex) [8] (tables/e5_mac.tex)
+File: ../results/cluster_analysis/results/figs/fig_load_sweep.pdf Graphic file 
+(type pdf)
+<use ../results/cluster_analysis/results/figs/fig_load_sweep.pdf>
+ (tables/e1.tex) [9]
+File: ../results/cluster_analysis/results/figs/fig_burst.pdf Graphic file (type
+ pdf)
+<use ../results/cluster_analysis/results/figs/fig_burst.pdf>
+ [10]
+File: ../results/cluster_analysis/results/figs/fig_latency_ecdf.pdf Graphic fil
+e (type pdf)
+<use ../results/cluster_analysis/results/figs/fig_latency_ecdf.pdf>
+ (tables/e3.tex) [11]
+File: ../results/cluster_analysis/results/figs/fig_ablation.pdf Graphic file (t
+ype pdf)
+<use ../results/cluster_analysis/results/figs/fig_ablation.pdf>
+ (tables/e6.tex) [12]
+Overfull \hbox (34.41507pt too wide) in paragraph at lines 139--145
+ [][] 
+ []
+
+File: ../results/cluster_analysis/results/figs/fig_resources.pdf Graphic file (
+type pdf)
+<use ../results/cluster_analysis/results/figs/fig_resources.pdf>
+(tables/overhead.tex)
+Overfull \hbox (33.52052pt too wide) in paragraph at lines 1--150
+ [][] 
+ []
+
+[13] [14] [15] (main.bbl [16]
+Underfull \hbox (badness 10000) in paragraph at lines 125--130
 [][][] [] [][][][][][][][][][][][][][] [] [][][][] [] [][][][][][][] [] [][][][
 ][][][] [] [][][][][][][][][][][] [] [][][][][] [] [][][][][] [] [][][] [] [][]
 [][][][][][] []
  []
 
-
-Underfull \hbox (badness 3815) in paragraph at lines 155--162
+[17]
+Underfull \hbox (badness 3815) in paragraph at lines 174--181
 []\TU/lmr/m/n/10.95 Haichen Shen, Lequn Chen, Yuchen Jin, Liangyu Zhao, Bingyu 
 Kong, Matthai
  []
 
 
-Underfull \hbox (badness 3635) in paragraph at lines 155--162
+Underfull \hbox (badness 3635) in paragraph at lines 174--181
 \TU/lmr/m/n/10.95 Philipose, Arvind Krishnamurthy, and Ravi Sundaram.  Nexus: A
  gpu cluster
  []
 
 
-Underfull \hbox (badness 4229) in paragraph at lines 155--162
+Underfull \hbox (badness 4229) in paragraph at lines 174--181
 \TU/lmr/m/n/10.95 engine for accelerating dnn-based video analysis.  In \TU/lmr
 /m/it/10.95 27th ACM SOSP (SOSP
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 155--162
+Underfull \hbox (badness 10000) in paragraph at lines 174--181
 \TU/lmr/m/it/10.95 ’19)\TU/lmr/m/n/10.95 , 2019.  URL []$[][][][][] [] [] [] []
 [][] [] [][][][][][][][][] [] [][][] [] [][][][][][] [] [][][][][][][][] [] [][
 ][][][][][][][][][] []
  []
 
-[14]) [15] (main.aux)
+) [18] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FBE8542A2A1F56BDE54B5032B615A6A9;4722.
+(rerunfilecheck)             Checksum: E4B817AAB0970DC05183868E5C9BCE58;5282.
  )
-Output written on main.xdv (15 pages, 372148 bytes).
+Output written on main.xdv (18 pages, 495612 bytes).
