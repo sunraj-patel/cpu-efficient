@@ -13,7 +13,7 @@ import urllib.request
 
 import aiohttp
 
-from src.load.gen import make_trace, run_trace
+from src.load.gen import make_trace, run_trace, run_trace_mp
 
 PY = sys.executable
 MODELS = "logreg_tab,lgbm_tab,xgb_tab,rf_pipe,mlp,cnn,tiny_bert"
@@ -84,7 +84,7 @@ def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, 
         time.sleep(1.0)
         http(port, "/reset", "POST")
         t_start = time.perf_counter()
-        res = asyncio.run(run_trace(url, trace))
+        res = run_trace_mp(url, trace, int(os.environ.get("CE_CLIENT_PROCS", "1")))
         t_end = time.perf_counter()
         time.sleep(0.5)
         dump = http(port, "/dump")

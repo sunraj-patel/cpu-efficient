@@ -64,13 +64,15 @@ def make_trace(duration_s, rate, mix, manifest, profile, seed=0, process="poisso
     return out
 
 
-async def run_trace(url, trace, timeout_s=10.0, conc_limit=4000):
+async def run_trace(url, trace, timeout_s=10.0, conc_limit=4000, t0=None, ids=None):
     conn = aiohttp.TCPConnector(limit=conc_limit, force_close=False)
+    ids = list(range(len(trace))) if ids is None else ids
     res = [None] * len(trace)
     async with aiohttp.ClientSession(connector=conn, timeout=aiohttp.ClientTimeout(total=timeout_s)) as ses:
-        t0 = time.perf_counter()
+        t0 = time.perf_counter() if t0 is None else t0
 
-        async def one(i, item):
+        async def one(k, item):
+            i = ids[k]
             ta, m, s, dl = item
             delay = t0 + ta - time.perf_counter()
             if delay > 0:
@@ -86,7 +88,29 @@ async def run_trace(url, trace, timeout_s=10.0, conc_limit=4000):
             except aiohttp.ClientError:
                 code = -1
             te = time.perf_counter()
-            res[i] = (i, m, s, dl, ta, ts - t0, (te - ts) * 1e3, code, (ts - (t0 + ta)) * 1e3)
+            res[k] = (i, m, s, dl, ta, ts - t0, (te - ts) * 1e3, code, (ts - (t0 + ta)) * 1e3)
 
-        await asyncio.gather(*[one(i, it) for i, it in enumerate(trace)])
+        await asyncio.gather(*[one(k, it) for k, it in enumerate(trace)])
     return res  # (id, model, size, deadline_ms, sched_t, send_t, latency_ms, code, send_lag_ms)
+
+
+def _shard(args):
+    url, trace, ids, t0, timeout_s = args
+    return asyncio.run(run_trace(url, trace, timeout_s=timeout_s, t0=t0, ids=ids))
+
+
+def run_trace_mp(url, trace, nproc=1, timeout_s=10.0):
+    """Open-loop client split over `nproc` processes (round-robin shards, shared start time, original request ids).
+    Result is identical in format and order to run_trace; used when one Python event loop cannot keep send lag low."""
+    if nproc <= 1:
+        return asyncio.run(run_trace(url, trace, timeout_s=timeout_s))
+    import multiprocessing as mp
+    t0 = time.perf_counter() + 0.5   # CLOCK_MONOTONIC is system-wide, so the value is valid in the children
+    jobs = [(url, trace[k::nproc], list(range(k, len(trace), nproc)), t0, timeout_s) for k in range(nproc)]
+    with mp.get_context("fork").Pool(nproc) as pool:
+        parts = pool.map(_shard, jobs, chunksize=1)
+    res = [None] * len(trace)
+    for part in parts:
+        for r in part:
+            res[r[0]] = r
+    return res
