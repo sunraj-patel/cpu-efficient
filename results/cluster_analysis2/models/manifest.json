@@ -1,0 +1,276 @@
+{
+  "seed": 0,
+  "opset": 15,
+  "models": [
+    {
+      "file": "logreg_tab.onnx",
+      "family": "sklearn_linear",
+      "size_knob": "rows",
+      "size_min": 1,
+      "size_max": 64,
+      "n_features": 32,
+      "notes": "sklearn LogisticRegression, 32 features, 4 classes, trained on synthetic make_classification (seed 0). holdout acc 0.571.",
+      "name": "logreg_tab",
+      "size_mb": 0.001,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "label",
+          "dtype": "int64",
+          "shape": [
+            "batch"
+          ]
+        },
+        {
+          "name": "probabilities",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "lgbm_tab.onnx",
+      "family": "gbdt_lightgbm",
+      "size_knob": "rows",
+      "size_min": 1,
+      "size_max": 64,
+      "n_features": 64,
+      "notes": "LightGBM LGBMClassifier, 300 trees, 64 features, 4 classes, converted with onnxmltools. holdout acc 0.873.",
+      "name": "lgbm_tab",
+      "size_mb": 2.774,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            64
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "label",
+          "dtype": "int64",
+          "shape": [
+            1
+          ]
+        },
+        {
+          "name": "probabilities",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "xgb_tab.onnx",
+      "family": "gbdt_xgboost",
+      "size_knob": "rows",
+      "size_min": 1,
+      "size_max": 64,
+      "n_features": 64,
+      "notes": "XGBoost XGBClassifier, 300 trees, depth 6, 64 features, 4 classes, converted with onnxmltools. holdout acc 0.860.",
+      "name": "xgb_tab",
+      "size_mb": 2.802,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            64
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "label",
+          "dtype": "int64",
+          "shape": [
+            "batch"
+          ]
+        },
+        {
+          "name": "probabilities",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "rf_pipe.onnx",
+      "family": "sklearn_forest",
+      "size_knob": "rows",
+      "size_min": 1,
+      "size_max": 64,
+      "n_features": 64,
+      "notes": "sklearn Pipeline(StandardScaler, RandomForest 200 trees, depth 12), 64 features, 4 classes. holdout acc 0.830.",
+      "name": "rf_pipe",
+      "size_mb": 15.101,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            64
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "label",
+          "dtype": "int64",
+          "shape": [
+            "batch"
+          ]
+        },
+        {
+          "name": "probabilities",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mlp.onnx",
+      "family": "torch_mlp",
+      "size_knob": "rows",
+      "size_min": 1,
+      "size_max": 64,
+      "n_features": 128,
+      "notes": "torch MLP 128->512->512->10 with ReLU, random init (seed 0). Latency-only: weights are not trained.",
+      "name": "mlp",
+      "size_mb": 1.336,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            128
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cnn.onnx",
+      "family": "torch_cnn",
+      "size_knob": "rows",
+      "size_min": 1,
+      "size_max": 64,
+      "n_features": null,
+      "input_shape": [
+        3,
+        32,
+        32
+      ],
+      "notes": "small torch CNN: 2x (conv3x3 + ReLU + maxpool2) then linear to 10 logits; input (N,3,32,32), random init (seed 0). Latency-only: weights are not trained.",
+      "name": "cnn",
+      "size_mb": 0.243,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            3,
+            32,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tiny_bert.onnx",
+      "family": "transformer_bert",
+      "size_knob": "seq_len",
+      "size_min": 8,
+      "size_max": 128,
+      "n_features": null,
+      "vocab_size": 8000,
+      "notes": "BertModel from a randomly initialised BertConfig (4 layers, hidden 256, 4 heads, vocab 8000, 5.3M params). No pretrained weights, no downloads. LATENCY-ONLY: outputs are meaningless. Batch and sequence length are dynamic; batch is fixed to 1 by the runner.",
+      "name": "tiny_bert",
+      "size_mb": 21.266,
+      "inputs": [
+        {
+          "name": "input_ids",
+          "dtype": "int64",
+          "shape": [
+            "batch",
+            "seq_len"
+          ]
+        },
+        {
+          "name": "attention_mask",
+          "dtype": "int64",
+          "shape": [
+            "batch",
+            "seq_len"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "last_hidden_state",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            "seq_len",
+            256
+          ]
+        },
+        {
+          "name": "pooler_output",
+          "dtype": "float32",
+          "shape": [
+            "batch",
+            256
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,9 @@ NICE = {"sync": "Sync FIFO", "fixed8": "Fixed L=8", "fixed16": "Fixed L=16", "fi
         "batch": "Batching", "rr": "Round-robin", "ll": "Least-loaded", "slo": "SLO-aware (ours)"}
 COL = {"sync": "#7f7f7f", "fixed8": "#9ecae1", "fixed16": "#4292c6", "fixed32": "#08519c", "batch": "#a1d99b",
        "rr": "#fdae6b", "ll": "#e6550d", "slo": "#d62728"}
+ABL = {"slo": "Full mechanism", "slo_fifo": "FIFO instead of EDF", "slo_nopred": "No cost model", "slo_noise1.0": "Predictor noise 1.0",
+       "slo_noise0.5": "Predictor noise 0.5", "slo_noadapt": "No adaptive alpha", "slo_noadm": "No admission test",
+       "slo_nothreads": "No thread budgeting", "slo_oracle": "Oracle predictor", "fixed16": "Fixed L=16"}
 plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.alpha": 0.3, "figure.dpi": 150,
                      "axes.spines.top": False, "axes.spines.right": False})
 
@@ -124,8 +127,9 @@ def fig_burst(df):
             ax[i].set_xlabel("Burstiness (high/low rate ratio)")
             ax[i].set_title(t, fontsize=9)
     ax[2].set_yscale("log")
-    ax[0].legend(fontsize=6, frameon=False)
-    fig.tight_layout()
+    h, l = ax[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=8, fontsize=6.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(f"{OUT}/figs/fig_burst.pdf")
     plt.close(fig)
 
@@ -137,6 +141,7 @@ def fig_ablation(df):
     a = agg(e, ["label"], ["good_frac", "goodput_rps", "p99_ms", "reject_frac", "late_frac"]).sort_values("good_frac")
     fig, ax = plt.subplots(1, 2, figsize=(8, 3))
     y = np.arange(len(a))
+    a = a.assign(label=a.label.map(ABL).fillna(a.label))
     ax[0].barh(y, a.good_frac, xerr=[a.good_frac - a.good_frac_lo, a.good_frac_hi - a.good_frac], color="#4292c6")
     ax[0].set_yticks(y, a.label)
     ax[0].set_xlabel("Fraction meeting SLO")

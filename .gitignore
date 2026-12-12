@@ -6,3 +6,5 @@ __pycache__/
 results_*.log
 results/cluster/
 results/cluster_analysis/results/raw
+results/cluster2/
+results/cluster_analysis2/results/raw
