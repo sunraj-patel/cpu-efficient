@@ -4,7 +4,7 @@
 \usepackage[numbers]{natbib}
 \setlength{\parskip}{0.4em}
 \title{Beyond Throughput: SLO-Aware Resource Management for CPU-Based Machine Learning Inference}
-\author{Draft manuscript --- author list and affiliations to be added}
+\author{Sunraj Patel\\\small Department of Materials Science and Engineering, Indian Institute of Technology Kanpur, India}
 \date{}
 \begin{document}
 \maketitle
@@ -159,7 +159,7 @@ The results support a narrow claim: when a CPU server is loaded past its capacit
 
 \section{Threats to Validity}\label{sec:threats}
 \begin{itemize}[itemsep=0pt]
-\item \textbf{Two platforms, one node type each.} Primary results come from one Xeon Platinum 8268 node type, with core pinning but no frequency control, and a laptop with heterogeneous cores for the secondary results. Neither is a typical production serving host. Results on other CPUs, NUMA layouts or with hyper-threading were not tested. A Docker image and a Colab notebook are provided, but the Docker image has not been built or run, and a Colab reproduction has not been completed.
+\item \textbf{Two platforms, one node type each.} Primary results come from one Xeon Platinum 8268 node type, with core pinning but no frequency control, and a laptop with heterogeneous cores for the secondary results. Neither is a typical production serving host. Results on other CPUs, NUMA layouts or with hyper-threading were not tested. A Dockerfile and a Colab notebook are provided. The Dockerfile has not been built (no Docker was available), and the notebook has not been run on Colab; its build, profile and smoke-test steps were dry-run from the packaged zip on the laptop.
 \item \textbf{Synthetic workloads only.} There is no real arrival trace. Neural models have random weights, so latency is realistic but outputs are meaningless. Payloads are generated in the worker, so network and serialisation costs are absent.
 \item \textbf{Deadlines are defined by us} as multiples of single-thread service time. Different deadline rules could change the ranking.
 \item \textbf{Baseline strength.} Fixed limits were tuned over $\{2,3,4,6,8,16,32\}$ on the same workloads they are evaluated on (this favours the baseline), but sync FIFO and queue-based policies were not given admission control, and fixed batching was crude. No external serving framework (Triton, OpenVINO Model Server, TorchServe) was tested.
@@ -174,6 +174,18 @@ The results support a narrow claim: when a CPU server is loaded past its capacit
 On synthetic workloads, deadline-ordered dispatch with an online size-aware cost model that expires hopeless requests improved the fraction of requests meeting their deadlines over a tuned static concurrency limit by 0.05--0.07 on a dedicated Linux node (0.13--0.16 on a laptop), at the price of a 38--41~ms higher served P99 and, as built, 480~MB more memory. The benefit came from EDF ordering plus cost-based expiry: deadline dropping without a cost model did not help, core-budgeted thread selection added nothing, and the explicit admission test and adaptive factor were not needed, since EDF with predicted expiry alone matched the full mechanism. Confirming the result with real traces, other CPU types and external serving frameworks is the necessary next step.
 
 \paragraph{Reproducibility.} Code, scripts to regenerate every table and figure, the Slurm job script, a Dockerfile and a Colab notebook are in the project repository (\url{https://github.com/sunraj-patel/cpu-efficient}). Raw per-request logs are large (2.3~GB for the cluster runs) and are not committed; summary tables and figures are, together with paired-test outputs.
+
+\section*{Acknowledgements}
+The author thanks the High Performance Computing facility at IIT Kanpur for the computational resources used for this work.
+
+\section*{Code and data availability}
+Code, analysis scripts, summary tables and figures are available at \url{https://github.com/sunraj-patel/cpu-efficient}. The raw per-request logs (about 2.3~GB per campaign) are not in the repository and are available from the author on request.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of AI use}
+During the preparation of this work, the author used Claude (Anthropic) to write and audit the code, run the experiments, analyse the results and draft and format the manuscript. The author reviewed and edited the resulting content and takes full responsibility for the content of the published article.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

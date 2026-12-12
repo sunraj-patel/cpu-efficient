@@ -368,7 +368,13 @@ File: ../results/figs/fig_architecture.pdf Graphic file (type pdf)
 <use ../results/figs/fig_architecture.pdf>
 File: ../results/figs/fig_control.pdf Graphic file (type pdf)
 <use ../results/figs/fig_control.pdf>
- [6] [7] [8] (tables/models.tex) [9]
+ [6] [7]
+Overfull \hbox (5.67343pt too wide) in paragraph at lines 64--65
+\TU/lmr/m/n/12 offline profile was measured on CPU 20 of the same node; \TU/lmt
+t/m/n/12 OMP_NUM_THREADS=1\TU/lmr/m/n/12 .
+ []
+
+[8] (tables/models.tex) [9]
 Overfull \hbox (23.35872pt too wide) in paragraph at lines 90--91
 []\TU/lmr/m/n/12 immediate assignment to per-worker FIFO queues. 
  []
@@ -417,7 +423,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 23--27
 ][][][][][][][][][] [] [][][][][] [] [][][][][][][][][][][][] []
  []
 
-
+[22]
 Underfull \hbox (badness 10000) in paragraph at lines 29--35
 \TU/lmr/m/n/12 URL []$[][][][][] [] [] [] [][][] [] [][][][][][][][][] [] [][][
 ] [] [][][][][][] [] [][][][][][][][] [] [][][][][][][][][][][] []
@@ -430,31 +436,25 @@ Overfull \hbox (65.70749pt too wide) in paragraph at lines 29--35
 $[] 
  []
 
-[22]
+
 Underfull \hbox (badness 10000) in paragraph at lines 51--56
 \TU/lmr/m/n/12 URL []$[][][][][] [] [] [] [][][] [] [][][][][][] [] [][][] [] [
 ][][][][][][][][][] [] [][][][][] [] [][][][][][][][][][][][] []
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 73--77
-[][][][][][] [] [][][] [] [][][][][][][][][][][][][][] [] [][][][] [] [][][][][
-][][] [] [][][][][][][] [] [][][][][][][][][][][] []
- []
-
 [23]
-Underfull \hbox (badness 1077) in paragraph at lines 110--115
+Underfull \hbox (badness 1077) in paragraph at lines 108--113
 []\TU/lmr/m/n/12 K. Kaffes, T. Chong, J. T. Humphries, A. Belay, D. Mazières,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 131--137
+Underfull \hbox (badness 10000) in paragraph at lines 129--135
 \TU/lmr/m/n/12 URL []$[][][][][] [] [] [] [][][] [] [][][][][][][][][] [] [][][
 ] [] [][][][][][] [] [][][][][][][][] [] [][][][][][][][][][][] []
  []
 
-[24]) [25] (main_fgcs.aux)
+[24] [25]) [26] (main_fgcs.aux)
 Package rerunfilecheck Info: File `main_fgcs.out' has not changed.
 (rerunfilecheck)             Checksum: E4B817AAB0970DC05183868E5C9BCE58;5282.
  )
-Output written on main_fgcs.xdv (25 pages, 528408 bytes).
+Output written on main_fgcs.xdv (26 pages, 524600 bytes).

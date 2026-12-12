@@ -4,8 +4,8 @@
 \begin{document}
 \begin{frontmatter}
 \title{Beyond Throughput: SLO-Aware Resource Management for CPU-Based Machine Learning Inference}
-\author[a]{Author name to be added}
-\affiliation[a]{organization={Affiliation to be added},country={}}
+\author[a]{Sunraj Patel}
+\affiliation[a]{organization={Department of Materials Science and Engineering, Indian Institute of Technology Kanpur},country={India}}
 \begin{abstract}
 Small organisations often serve machine-learning models on CPU-only machines, where requests differ widely in cost, arrive in bursts and carry different latency deadlines. Throughput and mean latency hide what matters in that setting: how many requests finish before their deadline. We study whether an adaptive, workload-aware mechanism improves the number of deadline-meeting requests over conventional serving configurations on a fixed CPU budget. The mechanism couples an online per-model service-time predictor with earliest-deadline-first (EDF) dispatch, early expiry or rejection of requests predicted to miss their deadline, and an adaptive safety factor, and it optionally budgets intra-operator threads per request. We implement it in a CPU-only ONNX Runtime serving engine in which every baseline is a configuration of the same code path, and compare it with sync FIFO, fixed concurrency limits (2 to 32), fixed batching, round-robin and least-loaded routing, and deadline-drop baselines, on seven open models (trees, a linear model, an MLP, a CNN and a small transformer with random weights) under synthetic Poisson and bursty arrivals. The primary evidence is 665 runs on dedicated, core-pinned Linux nodes of one type (Xeon Platinum 8268) with a multi-process load generator whose send lag stayed below 10~ms in all but 10 runs. In a confirmatory experiment with ten paired repetitions per workload, the mechanism met the deadline for 0.788 [95\% CI 0.782--0.793] of requests at 1424 req/s Poisson load and 0.780 [0.751--0.809] under 4$\times$ bursts at 997 req/s, against 0.722 and 0.724 for the best fixed concurrency limit (differences 0.066 and 0.056; 10 of 10 repetitions, paired Wilcoxon $p=0.002$, the smallest attainable at $n=10$) and 0.002 and 0.154 for sync FIFO. An earlier campaign on an Apple M3 Pro laptop (505 runs, no pinning) showed larger gaps (0.13--0.16). The gain is bought with a higher 99th-percentile latency of served requests (38--41~ms higher than with a fixed limit of 8) and about 470~MB more memory. A finer-grained comparison shows that EDF with predictor-based expiry of hopeless requests alone matches the full mechanism (0.792 vs.\ 0.789; slightly better on the Poisson workload, tied on the bursty one) and that deadline-dropping without a cost model does not help: EDF with it is worse than a fixed limit. Core-budgeted thread selection had no benefit, and the adaptive safety factor and explicit admission test at most about one point; we report these as negative or small results. All workloads are synthetic, one cluster node type was used, and no external serving framework was compared; the claims are limited accordingly.
 \end{abstract}
@@ -159,7 +159,7 @@ The results support a narrow claim: when a CPU server is loaded past its capacit
 
 \section{Threats to Validity}\label{sec:threats}
 \begin{itemize}[itemsep=0pt]
-\item \textbf{Two platforms, one node type each.} Primary results come from one Xeon Platinum 8268 node type, with core pinning but no frequency control, and a laptop with heterogeneous cores for the secondary results. Neither is a typical production serving host. Results on other CPUs, NUMA layouts or with hyper-threading were not tested. A Docker image and a Colab notebook are provided, but the Docker image has not been built or run, and a Colab reproduction has not been completed.
+\item \textbf{Two platforms, one node type each.} Primary results come from one Xeon Platinum 8268 node type, with core pinning but no frequency control, and a laptop with heterogeneous cores for the secondary results. Neither is a typical production serving host. Results on other CPUs, NUMA layouts or with hyper-threading were not tested. A Dockerfile and a Colab notebook are provided. The Dockerfile has not been built (no Docker was available), and the notebook has not been run on Colab; its build, profile and smoke-test steps were dry-run from the packaged zip on the laptop.
 \item \textbf{Synthetic workloads only.} There is no real arrival trace. Neural models have random weights, so latency is realistic but outputs are meaningless. Payloads are generated in the worker, so network and serialisation costs are absent.
 \item \textbf{Deadlines are defined by us} as multiples of single-thread service time. Different deadline rules could change the ranking.
 \item \textbf{Baseline strength.} Fixed limits were tuned over $\{2,3,4,6,8,16,32\}$ on the same workloads they are evaluated on (this favours the baseline), but sync FIFO and queue-based policies were not given admission control, and fixed batching was crude. No external serving framework (Triton, OpenVINO Model Server, TorchServe) was tested.
@@ -175,10 +175,17 @@ On synthetic workloads, deadline-ordered dispatch with an online size-aware cost
 
 \paragraph{Reproducibility.} Code, scripts to regenerate every table and figure, the Slurm job script, a Dockerfile and a Colab notebook are in the project repository (\url{https://github.com/sunraj-patel/cpu-efficient}). Raw per-request logs are large (2.3~GB for the cluster runs) and are not committed; summary tables and figures are, together with paired-test outputs.
 
-\section*{Declarations}
-\textbf{Declaration of competing interest.} [To be completed by the authors.]\\
-\textbf{Data and code availability.} Code, analysis scripts, summary tables and figures are at \url{https://github.com/sunraj-patel/cpu-efficient}; raw per-request logs (about 2.3~GB per campaign) are available on request and will be archived with a DOI before submission [to be completed by the authors].\\
-\textbf{Declaration of generative AI and AI-assisted technologies in the writing process.} [Draft for the authors to confirm.] During the preparation of this work an AI assistant (Claude, Anthropic) was used to write and revise code, analysis scripts and manuscript text and to run experiments. The authors reviewed and edited all content and take full responsibility for the publication.
+\section*{Acknowledgements}
+The author thanks the High Performance Computing facility at IIT Kanpur for the computational resources used for this work.
+
+\section*{Code and data availability}
+Code, analysis scripts, summary tables and figures are available at \url{https://github.com/sunraj-patel/cpu-efficient}. The raw per-request logs (about 2.3~GB per campaign) are not in the repository and are available from the author on request.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of AI use}
+During the preparation of this work, the author used Claude (Anthropic) to write and audit the code, run the experiments, analyse the results and draft and format the manuscript. The author reviewed and edited the resulting content and takes full responsibility for the content of the published article.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}

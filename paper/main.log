@@ -370,23 +370,24 @@ File: ../results/figs/fig_architecture.pdf Graphic file (type pdf)
 File: ../results/figs/fig_control.pdf Graphic file (type pdf)
 <use ../results/figs/fig_control.pdf>
  [4] [5] [6] (tables/models.tex) [7] [8]
-(tables/e5.tex) (tables/e5_mac.tex) [9]
+(tables/e5.tex) (tables/e5_mac.tex)
 File: ../results/cluster_analysis/results/figs/fig_load_sweep.pdf Graphic file 
 (type pdf)
 <use ../results/cluster_analysis/results/figs/fig_load_sweep.pdf>
- (tables/e1.tex) [10]
+ (tables/e1.tex) [9]
 File: ../results/cluster_analysis/results/figs/fig_burst.pdf Graphic file (type
  pdf)
 <use ../results/cluster_analysis/results/figs/fig_burst.pdf>
+ [10]
 File: ../results/cluster_analysis/results/figs/fig_latency_ecdf.pdf Graphic fil
 e (type pdf)
 <use ../results/cluster_analysis/results/figs/fig_latency_ecdf.pdf>
- [11]
-(tables/e3.tex)
+ (tables/e3.tex)
+[11]
 File: ../results/cluster_analysis/results/figs/fig_ablation.pdf Graphic file (t
 ype pdf)
 <use ../results/cluster_analysis/results/figs/fig_ablation.pdf>
- [12] (tables/e6.tex) [13]
+ (tables/e6.tex) [12]
 File: ../results/cluster_analysis/results/figs/fig_resources.pdf Graphic file (
 type pdf)
 <use ../results/cluster_analysis/results/figs/fig_resources.pdf>
@@ -395,14 +396,14 @@ Overfull \hbox (33.52052pt too wide) in paragraph at lines 1--151
  [][] 
  []
 
-[14] [15] [16] (main.bbl [17]
-Underfull \hbox (badness 10000) in paragraph at lines 132--137
-[][][] [] [][][][][][][][][][][][][][] [] [][][][] [] [][][][][][][] [] [][][][
-][][][] [] [][][][][][][][][][][] [] [][][][][] [] [][][][][] [] [][][] [] [][]
-[][][][][][] []
+[13] [14] [15]
+Overfull \hbox (25.67838pt too wide) in paragraph at lines 182--183
+\TU/lmr/m/n/10.95 Code, analysis scripts, summary tables and figures are availa
+ble at []$[][][][][] [] [] [] [][][][][][] [] [][][] [] [][][][][][][][][][][][
+][] []
  []
 
-[18]
+[16] (main.bbl [17]
 Underfull \hbox (badness 3815) in paragraph at lines 181--188
 []\TU/lmr/m/n/10.95 Haichen Shen, Lequn Chen, Yuchen Jin, Liangyu Zhao, Bingyu 
 Kong, Matthai
@@ -427,8 +428,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 181--188
 ][][][][][][][][][] []
  []
 
-) [19] (main.aux)
+[18]) [19] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: E4B817AAB0970DC05183868E5C9BCE58;5282.
  )
-Output written on main.xdv (19 pages, 524060 bytes).
+Output written on main.xdv (19 pages, 520060 bytes).
