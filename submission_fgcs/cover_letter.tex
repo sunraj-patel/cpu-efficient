@@ -1,0 +1,27 @@
+\documentclass[11pt]{letter}
+\usepackage[margin=1in]{geometry}
+\signature{Sunraj Patel\\Department of Materials Science and Engineering\\Indian Institute of Technology Kanpur, India}
+\address{}
+\begin{document}
+\begin{letter}{The Editors\\Future Generation Computer Systems}
+\opening{Dear Editors,}
+
+I submit the manuscript ``Beyond Throughput: SLO-Aware Resource Management for CPU-Based Machine Learning Inference'' for consideration as a research article in \emph{Future Generation Computer Systems}.
+
+Small organisations often serve machine-learning models on CPU-only machines. Throughput and mean latency are poor guides there, because a server can score well on both while most of its responses arrive after their deadlines. The paper asks whether an adaptive, deadline-aware serving mechanism meets more deadlines than conventional configurations on a fixed CPU budget. The mechanism combines an online per-model service-time predictor with earliest-deadline-first dispatch and early expiry of requests predicted to miss their deadline. It is implemented in a CPU-only ONNX Runtime engine in which every baseline is a configuration of the same code path.
+
+The main findings, from 665 runs on dedicated, core-pinned Linux nodes and a confirmatory experiment with ten paired repetitions, are as follows.
+\begin{itemize}
+\item At about 1000 req/s with bursty arrivals the mechanism met 0.780 of deadlines against 0.724 for the best fixed concurrency limit, and at 1424 req/s Poisson load 0.788 against 0.722 (paired Wilcoxon $p=0.002$ in both, 10 of 10 repetitions). An earlier campaign on a laptop showed a larger gap (0.13--0.16).
+\item The benefit comes from deadline ordering plus cost-model-based expiry of hopeless requests. Deadline dropping without a cost model does not help, and EDF with it is worse than a tuned static limit.
+\item Core-budgeted thread selection gave no benefit and cost about 470~MB of memory, and the explicit admission test and adaptive safety factor added about one point at most. We report these as negative or small results.
+\item The gain is paid for by a higher 99th-percentile latency of served requests (38--41~ms higher than with a fixed limit of 8).
+\end{itemize}
+
+The limitations are stated in the paper: the workloads are synthetic, one cluster node type was used, the neural models have random weights, and no external serving framework was compared. Code, analysis scripts, summary tables and figures are public, and the raw logs are available on request.
+
+This manuscript is original, has not been published elsewhere and is not under consideration by another journal. I have no competing interests to declare.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

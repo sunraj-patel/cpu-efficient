@@ -1,0 +1,189 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{crankshaw_2017}
+D.~Crankshaw, X.~Wang, G.~Zhou, M.~J. Franklin, J.~E. Gonzalez, I.~Stoica,
+  \href{https://usenix.org/conference/nsdi17/technical-sessions/presentation/crankshaw}{Clipper:
+  A low-latency online prediction serving system}, in: 14th USENIX NSDI (NSDI
+  '17); arXiv:1612.03079, 2017.
+\newline\urlprefix\url{https://usenix.org/conference/nsdi17/technical-sessions/presentation/crankshaw}
+
+\bibitem{gujarati_2020}
+A.~Gujarati, R.~Karimi, S.~Alzayat, W.~Hao, A.~Kaufmann, Y.~Vigfusson, J.~Mace,
+  \href{https://www.usenix.org/conference/osdi20/presentation/gujarati}{Serving
+  dnns like clockwork: Performance predictability from the bottom up}, in: 14th
+  USENIX OSDI (OSDI '20), 2020.
+\newline\urlprefix\url{https://www.usenix.org/conference/osdi20/presentation/gujarati}
+
+\bibitem{romero_2021}
+F.~Romero, Q.~Li, N.~J. Yadwadkar, C.~Kozyrakis,
+  \href{https://www.usenix.org/conference/atc21/presentation/romero}{Infaas:
+  Automated model-less inference serving}, in: USENIX ATC 2021, 2021.
+\newline\urlprefix\url{https://www.usenix.org/conference/atc21/presentation/romero}
+
+\bibitem{shen_2019}
+H.~Shen, L.~Chen, Y.~Jin, L.~Zhao, B.~Kong, M.~Philipose, A.~Krishnamurthy,
+  R.~Sundaram,
+  \href{https://www.microsoft.com/en-us/research/publication/nexus-a-gpu-cluster-engine-for-accelerating-dnn-based-video-analysis/}{Nexus:
+  A gpu cluster engine for accelerating dnn-based video analysis}, in: 27th ACM
+  SOSP (SOSP '19), 2019.
+\newline\urlprefix\url{https://www.microsoft.com/en-us/research/publication/nexus-a-gpu-cluster-engine-for-accelerating-dnn-based-video-analysis/}
+
+\bibitem{zhang_2023}
+H.~Zhang, Y.~Tang, A.~Khandelwal, I.~Stoica,
+  \href{https://www.usenix.org/conference/nsdi23/presentation/zhang-hong}{Shepherd:
+  Serving dnns in the wild}, in: 20th USENIX NSDI (NSDI '23), 2023.
+\newline\urlprefix\url{https://www.usenix.org/conference/nsdi23/presentation/zhang-hong}
+
+\bibitem{li_2023}
+Z.~Li, L.~Zheng, Y.~Zhong, V.~Liu, Y.~Sheng, X.~Jin, Y.~Huang, Z.~Chen,
+  H.~Zhang, J.~E. Gonzalez, I.~Stoica,
+  \href{https://www.usenix.org/conference/osdi23/presentation/li-zhouhan}{Alpaserve:
+  Statistical multiplexing with model parallelism for deep learning serving},
+  in: 17th USENIX OSDI (OSDI '23), 2023.
+\newline\urlprefix\url{https://www.usenix.org/conference/osdi23/presentation/li-zhouhan}
+
+\bibitem{zhang_2019}
+C.~Zhang, M.~Yu, W.~Wang, F.~Yan,
+  \href{https://www.usenix.org/conference/atc19/presentation/zhang-chengliang}{Mark:
+  Exploiting cloud services for cost-effective, slo-aware machine learning
+  inference serving}, in: USENIX ATC 2019, 2019.
+\newline\urlprefix\url{https://www.usenix.org/conference/atc19/presentation/zhang-chengliang}
+
+\bibitem{gunasekaran_2022}
+J.~R. Gunasekaran, C.~S. Mishra, P.~Thinakaran, B.~Sharma, M.~T. Kandemir,
+  C.~R. Das,
+  \href{https://www.usenix.org/conference/nsdi22/presentation/gunasekaran}{Cocktail:
+  A multidimensional optimization for model serving in cloud}, in: 19th USENIX
+  NSDI (NSDI '22), 2022.
+\newline\urlprefix\url{https://www.usenix.org/conference/nsdi22/presentation/gunasekaran}
+
+\bibitem{yu_2022}
+G.-I. Yu, J.~S. Jeong, G.-W. Kim, S.~Kim, B.-G. Chun,
+  \href{https://www.usenix.org/conference/osdi22/presentation/yu}{Orca: A
+  distributed serving system for transformer-based generative models}, in: 16th
+  USENIX OSDI (OSDI '22), 2022.
+\newline\urlprefix\url{https://www.usenix.org/conference/osdi22/presentation/yu}
+
+\bibitem{nichols_2012}
+K.~Nichols, V.~Jacobson, Controlling queue delay, ACM Queue 10~(5) (2012)
+  20--34.
+\newblock \href {https://doi.org/10.1145/2208917.2209336}
+  {\path{doi:10.1145/2208917.2209336}}.
+
+\bibitem{zhou_2018}
+H.~Zhou, M.~Chen, Q.~Lin, Y.~Wang, X.~She, S.~Liu, R.~Gu, B.~C. Ooi, J.~Yang,
+  \href{https://arxiv.org/abs/1806.04075}{Overload control for scaling wechat
+  microservices}, in: ACM Symposium on Cloud Computing (SoCC) 2018, 2018.
+\newline\urlprefix\url{https://arxiv.org/abs/1806.04075}
+
+\bibitem{cho_2020}
+I.~Cho, A.~Saeed, J.~Fried, S.~J. Park, M.~Alizadeh, A.~Belay,
+  \href{https://www.usenix.org/conference/osdi20/presentation/cho}{Overload
+  control for $\mu$s-scale rpcs with breakwater}, in: 14th USENIX OSDI, 2020,
+  2020.
+\newline\urlprefix\url{https://www.usenix.org/conference/osdi20/presentation/cho}
+
+\bibitem{maurer_2015}
+B.~Maurer, Fail at scale, Communications of the ACM 58~(11) (2015).
+\newblock \href {https://doi.org/10.1145/2814330} {\path{doi:10.1145/2814330}}.
+
+\bibitem{brakmo_1995}
+L.~S. Brakmo, L.~L. Peterson, {TCP} {V}egas: End to end congestion avoidance on
+  a global internet, IEEE Journal on Selected Areas in Communications 13~(8)
+  (1995) 1465--1480.
+\newblock \href {https://doi.org/10.1109/49.464716}
+  {\path{doi:10.1109/49.464716}}.
+
+\bibitem{dean_2013}
+J.~Dean, L.~A. Barroso, \href{https://research.google/pubs/pub40801/}{The tail
+  at scale}, Communications of the ACM 56(2) (2013).
+\newline\urlprefix\url{https://research.google/pubs/pub40801/}
+
+\bibitem{kaffes_2019}
+K.~Kaffes, T.~Chong, J.~T. Humphries, A.~Belay, D.~Mazi{\`e}res, C.~Kozyrakis,
+  \href{https://www.usenix.org/conference/nsdi19/presentation/kaffes}{Shinjuku:
+  Preemptive scheduling for $\mu$second-scale tail latency}, in: 16th USENIX
+  NSDI, 2019, 2019.
+\newline\urlprefix\url{https://www.usenix.org/conference/nsdi19/presentation/kaffes}
+
+\bibitem{ousterhout_2019}
+A.~Ousterhout, J.~Fried, J.~Behrens, A.~Belay, H.~Balakrishnan,
+  \href{https://www.usenix.org/conference/nsdi19/presentation/ousterhout}{Shenango:
+  Achieving high cpu efficiency for latency-sensitive datacenter workloads},
+  in: 16th USENIX NSDI, 2019, 2019.
+\newline\urlprefix\url{https://www.usenix.org/conference/nsdi19/presentation/ousterhout}
+
+\bibitem{fried_2020}
+J.~Fried, Z.~Ruan, A.~Ousterhout, A.~Belay,
+  \href{https://www.usenix.org/conference/osdi20/presentation/fried}{Caladan:
+  Mitigating interference at microsecond timescales}, in: 14th USENIX OSDI,
+  2020, 2020.
+\newline\urlprefix\url{https://www.usenix.org/conference/osdi20/presentation/fried}
+
+\bibitem{demoulin_2021}
+M.~Demoulin, J.~Fried, I.~Pedisich, M.~Kogias, B.~T. Loo, L.~T.~X. Phan,
+  I.~Zhang,
+  \href{https://www.microsoft.com/en-us/research/publication/when-idling-is-ideal/}{When
+  idling is ideal: Optimizing tail-latency for highly-dispersed datacenter
+  workloads with pers{\'e}phone}, in: 28th ACM SOSP (SOSP '21), 2021.
+\newline\urlprefix\url{https://www.microsoft.com/en-us/research/publication/when-idling-is-ideal/}
+
+\bibitem{qiu_2024}
+H.~Qiu, W.~Mao, A.~Patke, S.~Cui, S.~Jha, C.~Wang, H.~Franke, Z.~T. Kalbarczyk,
+  T.~Ba{\c{s}}ar, R.~K. Iyer, \href{https://arxiv.org/abs/2404.08509}{Efficient
+  interactive llm serving with proxy model-based sequence length prediction},
+  AIOps 2024 (arXiv preprint) (2024).
+\newline\urlprefix\url{https://arxiv.org/abs/2404.08509}
+
+\bibitem{jin_2023}
+Y.~Jin, C.-F. Wu, D.~Brooks, G.-Y. Wei,
+  \href{https://arxiv.org/abs/2306.06000}{S3: Increasing gpu utilization during
+  generative inference for higher throughput}, arXiv preprint arXiv:2306.06000
+  (2023).
+\newline\urlprefix\url{https://arxiv.org/abs/2306.06000}
+
+\bibitem{wu_2026}
+B.~Wu, Y.~Zhong, Z.~Zhang, S.~Liu, F.~Liu, Y.~Sun, G.~Huang, X.~Liu, X.~Jin,
+  \href{https://www.usenix.org/conference/nsdi26/presentation/wu-bingyang}{Fastserve:
+  Iteration-level preemptive scheduling for large language model inference},
+  in: 23rd USENIX NSDI (NSDI '26), 2026.
+\newline\urlprefix\url{https://www.usenix.org/conference/nsdi26/presentation/wu-bingyang}
+
+\bibitem{choi_2023}
+Y.~Choi, J.~Kim, M.~Rhu, \href{https://arxiv.org/abs/2302.11750}{Hera: A
+  heterogeneity-aware multi-tenant inference server for personalized
+  recommendations}, arXiv preprint (cs.DC) (2023).
+\newline\urlprefix\url{https://arxiv.org/abs/2302.11750}
+
+\bibitem{roca_2026}
+A.~Roca, V.~Beltran, \href{https://arxiv.org/abs/2601.20435}{Rethinking thread
+  scheduling under oversubscription: A user-space framework for coordinating
+  multi-runtime and multi-process workloads}, arXiv preprint (cs.DC) (2026).
+\newline\urlprefix\url{https://arxiv.org/abs/2601.20435}
+
+\bibitem{palaniappan_2026}
+K.~Palaniappan, \href{https://arxiv.org/abs/2602.16858}{Gdev-ai: A generalized
+  evaluation of deep learning inference scaling and architectural saturation},
+  arXiv preprint (2026).
+\newline\urlprefix\url{https://arxiv.org/abs/2602.16858}
+
+\bibitem{gupta_2020}
+U.~Gupta, S.~Hsia, V.~Saraph, X.~Wang, B.~Reagen, G.-Y. Wei, H.-H.~S. Lee,
+  D.~Brooks, C.-J. Wu, \href{https://arxiv.org/abs/2001.02772}{Deeprecsys: A
+  system for optimizing end-to-end at-scale neural recommendation inference},
+  arXiv:2001.02772 (ISCA 2020 per secondary source, not confirmed on arXiv
+  page) (2020).
+\newline\urlprefix\url{https://arxiv.org/abs/2001.02772}
+
+\bibitem{bhardwaj_2023}
+A.~Bhardwaj, A.~Phanishayee, D.~Narayanan, M.~Tarta, R.~Stutsman,
+  \href{https://arxiv.org/abs/2311.18174}{Packrat: Automatic reconfiguration
+  for latency minimization in cpu-based dnn serving}, arXiv:2311.18174 (2023).
+\newline\urlprefix\url{https://arxiv.org/abs/2311.18174}
+
+\end{thebibliography}

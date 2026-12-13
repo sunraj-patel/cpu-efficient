@@ -115,21 +115,21 @@ Table~\ref{tab:e5} shows the primary result. At 1424 req/s Poisson load the mech
 \caption{Laptop E5 (10 paired repetitions, Apple M3 Pro, no pinning), for comparison. Offered rates are the laptop's rates.}\label{tab:e5mac}\end{table}
 
 \subsection{Load sweep and burstiness}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/cluster_analysis/results/figs/fig_load_sweep.pdf}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/cluster_analysis2/results/figs/fig_load_sweep.pdf}
 \caption{E1: Poisson load sweep on the cluster, 4 repetitions, 95\% CIs.}\label{fig:load}\end{figure}
 \begin{table}[H]\centering\scriptsize\input{tables/e1.tex}
 \caption{E1 means over 4 repetitions (confidence intervals in the CSV tables).}\end{table}
 At the lowest rate (572 req/s) every policy meets at least 0.95 of deadlines (the mechanism 0.986, fixed 8 0.982), so differences there are small (at most 0.03) and not informative. From 858 req/s upward, sync FIFO, round-robin, least-loaded and batching degrade; sync FIFO, round-robin and least-loaded meet almost no deadline at 1144 req/s and above (0.03 or less). Fixed $L{=}8$ is the strongest static baseline from 858 req/s upward (0.939, 0.845, 0.712, 0.548 at 858, 1144, 1430, 1859 req/s) and the mechanism exceeds it at each of these rates (0.980, 0.928, 0.784, 0.628). With only 4 repetitions the smallest attainable $p$ is 0.125 for E1, so these differences are consistent in direction but not individually significant; the E5 confirmation carries the inference. No single fixed $L$ is best at every load: the mechanism has no such tuning parameter. Figure~\ref{fig:burst} shows burstiness at a fixed mean rate (985 req/s): all policies lose ground as bursts grow, and the mechanism had the highest SLO-met fraction at every level (0.976, 0.919, 0.807, 0.714 for burst ratios 1, 2, 4, 8, against 0.911, 0.875, 0.754, 0.644 for fixed 8).
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/cluster_analysis/results/figs/fig_burst.pdf}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/cluster_analysis2/results/figs/fig_burst.pdf}
 \caption{E2: burstiness sensitivity at 985 req/s mean on the cluster, 5 repetitions.}\label{fig:burst}\end{figure}
-\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth]{../results/cluster_analysis/results/figs/fig_latency_ecdf.pdf}
+\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth]{../results/cluster_analysis2/results/figs/fig_latency_ecdf.pdf}
 \caption{Latency ECDF of served requests on the cluster (burst $\times$4, repetition 0). The curve is normalised by offered requests, so it plateaus below 1 where requests were rejected.}\end{figure}
 
 \subsection{Ablations and baselines}\label{sec:abl}
 \begin{table}[H]\centering\scriptsize\resizebox{\linewidth}{!}{\input{tables/e3.tex}}
 \caption{E3 ablations on the cluster (6 paired repetitions; smallest attainable $p$ is 0.031). Change is variant minus full mechanism.}\label{tab:abl}\end{table}
 Table~\ref{tab:abl} and Figure~\ref{fig:abl} give the ablations. Replacing EDF with FIFO lowers the SLO-met fraction by 0.21 and replacing the size-aware cost model with a single mean service time lowers it by 0.18 (both $p=0.031$, the smallest attainable at $n=6$; 6 of 6 repetitions). The FIFO variant sheds almost half the requests (rejected fraction 0.461) because its admission test, applied to a FIFO queue, sees all earlier arrivals as work ahead. Predictor noise of $\sigma=0.5$ costs 0.002 (not significant) and $\sigma=1.0$ costs 0.016 ($p=0.031$). The online predictor did \emph{better} than an oracle that reads the offline single-thread profile (0.723 vs.\ 0.686, $p=0.031$); the measured service times ran 25--33\% above that profile on the node (run-quality note at the start of this section), so the idle-machine profile is optimistic, which is a plausible but untested reason. Removing the adaptive $\alpha$ costs 0.006 (not significant, $p=0.094$) and removing the explicit admission test costs 0.010 ($p=0.031$, 6 of 6 repetitions in the same direction): both are small. Without admission, 14\% of requests finish late instead of being refused up front. Removing core-budgeted thread selection changed nothing ($-0.002$, $p=0.84$) and saved about 470~MB of peak memory (565 vs.\ 1036~MB), because the workers no longer hold sessions for three thread counts: on this evidence the component is a cost without a benefit.
-\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{../results/cluster_analysis/results/figs/fig_ablation.pdf}
+\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{../results/cluster_analysis2/results/figs/fig_ablation.pdf}
 \caption{E3 ablation results on the cluster with 95\% CIs.}\label{fig:abl}\end{figure}
 \begin{table}[H]\centering\scriptsize\resizebox{\linewidth}{!}{\input{tables/e6.tex}}
 \caption{E6 on the cluster: finer fixed limits and deadline-drop baselines (8 repetitions per workload, new seeds; the SLO-met column pools both workloads, $n=16$; paired tests are per workload with 8 repetitions, smallest attainable $p=0.0078$). Failures of the expiry-based policies appear as late or expired requests, not as rejections.}\label{tab:e6}\end{table}
@@ -145,7 +145,7 @@ Clockwork (GPU) & no & yes & yes & no \\
 This engine's baselines & yes & no & fixed limits & yes \\\bottomrule\end{tabular}}
 \caption{Qualitative feature comparison from published descriptions (see Related Work). \emph{No external framework was installed or measured.}}\end{table}
 \subsection{Resources, efficiency and overhead}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/cluster_analysis/results/figs/fig_resources.pdf}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{../results/cluster_analysis2/results/figs/fig_resources.pdf}
 \caption{System CPU utilisation and server memory over time on the cluster (burst $\times$4, repetition 0). System CPU is the whole 48-core node, so it is low in absolute terms.}\end{figure}
 \begin{table}[H]\centering\small\input{tables/overhead.tex}
 \caption{Instrumentation and controller overhead, averaged over all cluster runs.}\label{tab:over}\end{table}
