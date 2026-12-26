@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{Poisson, 1430 req/s} & \multicolumn{3}{c}{Bursty, 1001 req/s} \\
+Policy & All (95\% CI) & Models & P99 & All (95\% CI) & Models & P99 \\\midrule
+SJF + drop & 0.894 $\pm$ 0.003 & 0.937 & 32 & 0.880 $\pm$ 0.003 & 0.928 & 28 \\
+EDF + drop & 0.789 $\pm$ 0.007 & 0.859 & 49 & 0.763 $\pm$ 0.005 & 0.836 & 43 \\
+FIFO + drop & 0.540 $\pm$ 0.009 & 0.435 & 26 & 0.534 $\pm$ 0.006 & 0.438 & 28 \\
+EDF + admission (full) & 0.781 $\pm$ 0.005 & 0.822 & 61 & 0.761 $\pm$ 0.004 & 0.801 & 56 \\
+Fixed $L{=}6$ & 0.714 $\pm$ 0.004 & 0.713 & 14 & 0.713 $\pm$ 0.005 & 0.713 & 15 \\
+Fixed $L{=}8$ & 0.711 $\pm$ 0.004 & 0.703 & 20 & 0.702 $\pm$ 0.006 & 0.695 & 18 \\
+EDF, drop expired & 0.405 $\pm$ 0.011 & 0.471 & 74 & 0.419 $\pm$ 0.008 & 0.467 & 68 \\
+Sync FIFO & 0.002 $\pm$ 0.001 & 0.002 & 3903 & 0.105 $\pm$ 0.021 & 0.102 & 1625 \\
+\bottomrule\end{tabular}

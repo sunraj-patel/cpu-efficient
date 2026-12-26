@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{Poisson} & \multicolumn{3}{c}{Bursty} \\
+Model & SJF & EDF & $L{=}8$ & SJF & EDF & $L{=}8$ \\\midrule
+\texttt{logreg\_tab} & 0.983 & 0.960 & 0.704 & 0.980 & 0.956 & 0.688 \\
+\texttt{lgbm\_tab} & 0.965 & 0.871 & 0.704 & 0.960 & 0.833 & 0.692 \\
+\texttt{xgb\_tab} & 0.971 & 0.902 & 0.683 & 0.968 & 0.878 & 0.688 \\
+\texttt{rf\_pipe} & 0.975 & 0.910 & 0.683 & 0.968 & 0.893 & 0.684 \\
+\texttt{mlp} & 0.981 & 0.956 & 0.709 & 0.976 & 0.942 & 0.696 \\
+\texttt{cnn} & 0.882 & 0.765 & 0.715 & 0.869 & 0.742 & 0.706 \\
+\texttt{tiny\_bert} & 0.806 & 0.650 & 0.726 & 0.778 & 0.611 & 0.713 \\
+\bottomrule\end{tabular}

@@ -1,9 +1,10 @@
-\begin{tabular}{lllrrr}\toprule Model & Family & Size knob & 1-thread latency (ms) & 4-thread speed-up at max & File (MB) \\\midrule
-\texttt{logreg\_tab} & sklearn linear & rows 1--64 & 0.02--0.04 & 1.0$\times$ & 0.0 \\
-\texttt{lgbm\_tab} & gbdt lightgbm & rows 1--64 & 0.15--2.90 & 1.0$\times$ & 2.8 \\
-\texttt{xgb\_tab} & gbdt xgboost & rows 1--64 & 0.11--2.09 & 1.0$\times$ & 2.8 \\
-\texttt{rf\_pipe} & sklearn forest & rows 1--64 & 0.06--1.01 & 0.9$\times$ & 15.1 \\
-\texttt{mlp} & torch mlp & rows 1--64 & 0.07--0.34 & 1.0$\times$ & 1.3 \\
-\texttt{cnn} & torch cnn & rows 1--64 & 0.13--6.78 & 1.0$\times$ & 0.2 \\
-\texttt{tiny\_bert} & transformer bert & seq len 8--128 & 1.03--6.12 & 1.0$\times$ & 21.3 \\
+\begin{tabular}{lllrr}\toprule
+Model & Family & Input size & 1-thread time (ms) & 4-thread speed-up \\\midrule
+\texttt{logreg\_tab} & linear (scikit-learn) & rows 1--64 & 0.02--0.04 & 1.0$\times$ \\
+\texttt{lgbm\_tab} & boosted trees (LightGBM) & rows 1--64 & 0.14--2.90 & 3.2$\times$ \\
+\texttt{xgb\_tab} & boosted trees (XGBoost) & rows 1--64 & 0.11--2.10 & 3.2$\times$ \\
+\texttt{rf\_pipe} & random forest (scikit-learn) & rows 1--64 & 0.06--1.01 & 2.6$\times$ \\
+\texttt{mlp} & MLP (PyTorch) & rows 1--64 & 0.07--0.34 & 1.4$\times$ \\
+\texttt{cnn} & CNN (PyTorch) & rows 1--64 & 0.13--6.78 & 1.8$\times$ \\
+\texttt{tiny\_bert} & small transformer (PyTorch) & tokens 8--128 & 0.97--6.11 & 2.0$\times$ \\
 \bottomrule\end{tabular}

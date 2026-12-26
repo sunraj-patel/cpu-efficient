@@ -1,66 +1,65 @@
-"""System architecture and control-loop diagrams (matplotlib, no external tools)."""
+"""Architecture diagram (matplotlib, no external tools). Drawn at print size: include at scale 1
+(full text width, about 7 in). Matches src/serve/engine.py preset "sjf_predexp"."""
 import os
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyBboxPatch
 
-os.makedirs("results/figs", exist_ok=True)
-
-
-def box(ax, x, y, w, h, text, fc="#e8f1fa", ec="#2b6cb0", fs=8):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc=fc, ec=ec, lw=1.2))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs)
+OUT = sys.argv[1] if len(sys.argv) > 1 else "results/figs"
+BLUE, AMBER, GREEN, PURPLE, GREY, RED = (("#e8f1fa", "#2b6cb0"), ("#fdf3dc", "#b7791f"), ("#e6f4ea", "#2f855a"),
+                                         ("#ede7f6", "#6b46c1"), ("#f2f2f2", "#555555"), ("#fde9e7", "#c0392b"))
 
 
-def arrow(ax, a, b, text="", dy=0.12):
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=10, lw=1.1, color="#333"))
-    if text:
-        ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + dy, text, ha="center", fontsize=6.5, color="#444")
+def box(ax, x, y, w, h, text, col):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.06", fc=col[0], ec=col[1], lw=1))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=8, linespacing=1.35)
+
+
+def arrow(ax, *pts):
+    for a, b in zip(pts[:-2], pts[1:-1]):
+        ax.plot([a[0], b[0]], [a[1], b[1]], color="#333", lw=1, solid_capstyle="butt")
+    ax.annotate("", xy=pts[-1], xytext=pts[-2],
+                arrowprops=dict(arrowstyle="-|>", color="#333", lw=1, shrinkA=0, shrinkB=0))
+
+
+def label(ax, x, y, text, ha="center"):
+    ax.text(x, y, text, ha=ha, va="center", fontsize=7.5, color="#333", linespacing=1.3)
 
 
 def architecture():
-    fig, ax = plt.subplots(figsize=(8, 3.4))
-    ax.set_xlim(0, 10); ax.set_ylim(0, 4.2); ax.axis("off")
-    box(ax, 0.0, 1.6, 1.6, 1.0, "Open-loop load\ngenerator\n(Poisson / MMPP)", fc="#f2f2f2", ec="#555", fs=7)
-    box(ax, 1.9, 1.6, 1.7, 1.0, "HTTP front end\n(aiohttp)\nmodel, size, deadline", fs=6.5)
-    box(ax, 3.7, 2.7, 2.9, 1.1, "Admission control\npredicted finish <= deadline?\nreject early (HTTP 429)", fc="#fde9e7", ec="#c0392b", fs=7)
-    box(ax, 3.9, 1.2, 2.3, 1.1, "EDF queue +\ncore-token dispatcher\n(threads per job)", fc="#fdf3dc", ec="#b7791f", fs=7)
-    box(ax, 4.0, 0.0, 2.0, 0.8, "Cost predictor\n(per model, threads; EW least squares)", fc="#e6f4ea", ec="#2f855a", fs=7)
-    for i in range(3):
-        box(ax, 6.7 + 0.5 * i, 2.0 - 0.45 * i, 1.5, 0.8, f"Worker {i + 1}" if i < 2 else "Worker C\n(ORT, t=1,2,4)", fc="#ede7f6", ec="#6b46c1", fs=7)
-    box(ax, 8.5, 0.0, 1.4, 0.8, "Metrics\n/metrics, /dump", fc="#f2f2f2", ec="#555", fs=7)
-    arrow(ax, (1.5, 2.1), (2.0, 2.1))
-    arrow(ax, (3.5, 2.4), (3.7, 3.0))
-    arrow(ax, (5.0, 2.7), (5.0, 2.3), "admit")
-    arrow(ax, (6.0, 1.7), (6.7, 1.9))
-    arrow(ax, (5.0, 0.8), (5.0, 1.2), "predict")
-    arrow(ax, (7.4, 1.0), (6.0, 0.4), "service time")
-    arrow(ax, (2.75, 1.6), (2.75, 1.0), "")
-    ax.text(2.75, 0.7, "responses\n200 / 429 / 504", fontsize=6.5, ha="center")
-    fig.savefig("results/figs/fig_architecture.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-
-def control():
-    fig, ax = plt.subplots(figsize=(8.5, 3.0))
-    ax.set_xlim(0, 10); ax.set_ylim(0, 3); ax.axis("off")
-    box(ax, 0.05, 1.0, 1.8, 1.0, "Request\n(model m, size s,\ndeadline d)", fs=7)
-    box(ax, 2.35, 1.0, 2.3, 1.0, "Estimate W:\nbacklog work with\ndeadline <= d, divided by C", fc="#fdf3dc", ec="#b7791f", fs=7)
-    box(ax, 5.15, 1.0, 2.3, 1.0, "Admit iff\nnow + alpha*W\n+ p95(m,s) <= d", fc="#fde9e7", ec="#c0392b", fs=7)
-    box(ax, 8.05, 1.0, 1.85, 1.0, "EDF queue;\ndispatch to free\ncore tokens", fc="#e6f4ea", ec="#2f855a", fs=7)
-    box(ax, 3.4, 2.3, 4.2, 0.7, "Windowed AIMD on alpha:\nmiss rate > eps: alpha *= 1+b, else alpha *= 1-g", fc="#ede7f6", ec="#6b46c1", fs=6.5)
-    for a, b in (((1.85, 1.5), (2.35, 1.5)), ((4.65, 1.5), (5.15, 1.5)), ((7.45, 1.5), (8.05, 1.5))):
-        arrow(ax, a, b)
-    arrow(ax, (9.0, 2.0), (7.6, 2.65), "outcomes")
-    arrow(ax, (6.3, 2.3), (6.3, 2.0), "alpha")
-    arrow(ax, (9.0, 1.0), (9.0, 0.3))
-    ax.text(9.0, 0.1, "service times -> predictor", ha="center", fontsize=6.5)
-    fig.savefig("results/figs/fig_control.pdf", bbox_inches="tight")
+    os.makedirs(OUT, exist_ok=True)
+    fig = plt.figure(figsize=(7.0, 2.6))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 7.0); ax.set_ylim(0, 2.6); ax.axis("off")   # data units are inches
+    y, h = 1.25, 0.68
+    mid = y + h / 2
+    box(ax, 0.05, y, 1.10, h, "Load\ngenerator\n(open loop)", GREY)
+    box(ax, 1.45, y, 1.05, h, "HTTP\nfront end", BLUE)
+    box(ax, 2.80, y, 1.20, h, "Queue ordered\nby predicted\nservice time", AMBER)
+    box(ax, 4.35, y, 1.10, h, "Expiry check\nat dispatch", RED)
+    box(ax, 5.95, y, 1.00, h, "C worker\nprocesses\n(1 thread)", PURPLE)
+    box(ax, 3.55, 0.15, 1.75, 0.55, "Cost model per model:\nservice time vs. input size", GREEN)
+    arrow(ax, (1.15, mid), (1.45, mid))
+    arrow(ax, (2.50, mid), (2.80, mid))
+    arrow(ax, (4.00, mid), (4.35, mid))
+    arrow(ax, (5.45, mid), (5.95, mid))
+    label(ax, 5.70, mid + 0.17, "run")
+    arrow(ax, (4.90, y + h), (4.90, 2.12), (2.20, 2.12), (2.20, y + h))
+    label(ax, 3.55, 2.00, "predicted to miss: drop, 504")
+    arrow(ax, (6.45, y + h), (6.45, 2.32), (1.75, 2.32), (1.75, y + h))
+    label(ax, 3.55, 2.45, "result, reply 200")
+    arrow(ax, (4.90, 0.70), (4.90, y))
+    label(ax, 4.98, 0.97, "predicted time", ha="left")
+    arrow(ax, (3.85, 0.70), (3.85, 0.98), (3.40, 0.98), (3.40, y))
+    arrow(ax, (6.45, y), (6.45, 0.42), (5.30, 0.42))
+    label(ax, 5.87, 0.27, "measured time")
+    fig.savefig(f"{OUT}/fig_architecture.pdf")
+    fig.savefig(f"{OUT}/fig_architecture.png", dpi=220)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     architecture()
-    control()

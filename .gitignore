@@ -8,3 +8,10 @@ results/cluster/
 results/cluster_analysis/results/raw
 results/cluster2/
 results/cluster_analysis2/results/raw
+results/cluster3/
+data/
+*.aux
+*.blg
+*.out
+submission_fgcs/*.log
+.DS_Store

@@ -27,7 +27,7 @@ class Cfg:
     name: str = "sync"
     cores: int = 4
     mode: str = "pull"          # pull (central queue) | push_rr | push_ll
-    discipline: str = "fifo"    # fifo | edf
+    discipline: str = "fifo"    # fifo | edf | sjf (smallest predicted cost first)
     threads: tuple = (1,)       # intra-op thread options available to a job
     limit: int = 0              # max outstanding requests (queued+running); 0 = unlimited
     admission: bool = False     # predicted-feasibility admission control
@@ -64,6 +64,12 @@ def preset(name, cores, limit=0, **over):
         "fixed_drop": dict(limit=limit, expire=True, expire_mode="drop"),
         "edf_drop": dict(discipline="edf", expire=True, expire_mode="drop"),
         "edf_predexp": dict(discipline="edf", expire=True),
+        # E7: same expiry rule, different queue order
+        "sjf_predexp": dict(discipline="sjf", expire=True),
+        "fifo_predexp": dict(discipline="fifo", expire=True),
+        # E10: parts of shortest-job-first
+        "sjf_noexp": dict(discipline="sjf"),
+        "sjf_model": dict(discipline="sjf", expire=True, predictor="model"),   # per-model mean, ignores size
         # ablations of the proposed mechanism
         "slo_nopred": dict(predictor="none", discipline="edf", admission=True, expire=True,
                            adapt=True, thread_budget=True, threads=(1, 2, 4)),
@@ -150,6 +156,11 @@ class Predictor:
         if self.kind == "none":
             v = self.sum_all / self.n_all if self.n_all else 0.005
             return v
+        if self.kind == "model":
+            r = self.m.get((model, t))
+            if r is not None and r.n >= 3:
+                return r.sy / r.sw
+            return self.sum_all / self.n_all if self.n_all else 0.005
         if self.kind == "oracle":
             v = self._oracle(model, size, t)
             if v is not None:
@@ -208,7 +219,7 @@ class Engine:
         self.alpha = cfg.alpha0
         self.win_n = 0
         self.win_miss = 0
-        self.queue = [] if cfg.discipline == "edf" else collections.deque()
+        self.queue = collections.deque() if cfg.discipline == "fifo" else []   # heap unless FIFO
         self.wq = [collections.deque() for _ in range(self.C)]  # push modes
         self.tokens = self.C
         self.idle = []
@@ -299,8 +310,9 @@ class Engine:
                 return
         self.outstanding += 1
         if cfg.mode == "pull":
-            if cfg.discipline == "edf":
-                heapq.heappush(self.queue, (req.deadline, next(self.seq), req))
+            if cfg.discipline != "fifo":
+                key = req.deadline if cfg.discipline == "edf" else req.pred
+                heapq.heappush(self.queue, (key, next(self.seq), req))
             else:
                 self.queue.append(req)
         else:
@@ -345,7 +357,7 @@ class Engine:
     def _pop_pull(self, now):
         cfg = self.cfg
         while True:
-            if cfg.discipline == "edf":
+            if cfg.discipline != "fifo":
                 if not self.queue:
                     return None
                 _, _, r = heapq.heappop(self.queue)

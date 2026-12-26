@@ -17,6 +17,23 @@ import aiohttp
 import numpy as np
 
 
+REPLAY_CSV = "data/AzureLLMInferenceTrace_conv.csv"   # public Azure LLM inference trace (2023)
+
+
+def replay_times(n, window, duration_s, path=REPLAY_CSV):
+    """n consecutive real arrivals, window 0..9 spread over the trace, time-compressed into duration_s.
+    Only timestamps are used; models, sizes and deadlines stay synthetic."""
+    import datetime as dt
+    with open(path) as f:
+        next(f)
+        ts = [dt.datetime.fromisoformat(l.split(",", 1)[0][:26]).timestamp() for l in f]
+    if n + 1 > len(ts):
+        raise ValueError(f"trace has {len(ts)} arrivals, need {n + 1}")
+    off = window * (len(ts) - n - 1) // 9
+    span = ts[off + n] - ts[off]
+    return [(x - ts[off]) * duration_s / span for x in ts[off:off + n]]
+
+
 def _size(model, manifest, rng):
     m = manifest[model]
     lo, hi = m["size_min"], m["size_max"]
@@ -33,10 +50,20 @@ def interp(profile, model, size, t=1):
 
 
 def make_trace(duration_s, rate, mix, manifest, profile, seed=0, process="poisson", burst=1.0,
-               sojourn_s=2.0, mult=12.0, tight_mult=6.0, tight_frac=0.3, min_deadline_ms=8.0):
+               sojourn_s=2.0, mult=12.0, tight_mult=6.0, tight_frac=0.3, min_deadline_ms=8.0, count_tol=None):
+    """count_tol: redraw (deterministically) until the request count is within this fraction of
+    rate*duration, with a random initial MMPP state. None keeps the E1-E6 traces unchanged."""
     rng = random.Random(seed)
     names = list(mix)
     w = [mix[n] for n in names]
+    if process == "replay":   # seed = 1000*base + repetition
+        out = []
+        for t in replay_times(int(rate * duration_s), seed % 1000, duration_s):
+            m = rng.choices(names, w)[0]
+            s = _size(m, manifest, rng)
+            k = tight_mult if rng.random() < tight_frac else mult
+            out.append((t, m, s, max(min_deadline_ms, k * interp(profile, m, s) * 1e3)))
+        return out
     # state rates so the long-run mean equals `rate`
     if process == "mmpp" and burst > 1:
         lo = 2 * rate / (1 + burst)
@@ -44,7 +71,18 @@ def make_trace(duration_s, rate, mix, manifest, profile, seed=0, process="poisso
         rates = [lo, hi]
     else:
         rates = [rate, rate]
-    state, t, until = 0, 0.0, rng.expovariate(1 / sojourn_s)
+    for _ in range(1000):
+        out = _draw(rng, rates, duration_s, names, w, manifest, profile, sojourn_s, mult, tight_mult,
+                    tight_frac, min_deadline_ms, random_start=count_tol is not None)
+        if count_tol is None or abs(len(out) / (rate * duration_s) - 1) <= count_tol:
+            return out
+    raise RuntimeError("no trace within count_tol")
+
+
+def _draw(rng, rates, duration_s, names, w, manifest, profile, sojourn_s, mult, tight_mult, tight_frac,
+          min_deadline_ms, random_start):
+    state = rng.randrange(2) if random_start else 0
+    t, until = 0.0, rng.expovariate(1 / sojourn_s)
     out = []
     while True:
         r = rates[state]

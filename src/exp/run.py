@@ -72,13 +72,21 @@ def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, 
     cmd = [PY, "-m", "src.serve.server", "--policy", policy, "--cores", str(cores), "--limit", str(limit),
            "--port", str(port), "--models", MODELS, "--profile", "models/profile.json",
            "--over", json.dumps(over)]
+    py = PY
+    if policy == "ray":   # external baseline runs from its own environment
+        py = os.environ.get("CE_RAY_PY", PY)
+        cmd = [py, "-m", "src.serve.ray_server", "--cores", str(cores), "--limit", str(limit),
+               "--port", str(port), "--models", MODELS]
     if os.environ.get("CE_SERVER_CPUS") and shutil.which("taskset"):   # Linux isolation: server tree on its own cores
         cmd = ["taskset", "-c", os.environ["CE_SERVER_CPUS"]] + cmd
     if os.environ.get("CE_CLIENT_CPUS") and hasattr(os, "sched_setaffinity"):
         os.sched_setaffinity(0, _cpuset(os.environ["CE_CLIENT_CPUS"]))
-    srv = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    log = open(f"server_{policy}.log", "w")   # a file, not a pipe: a chatty server must not block
+    srv = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log)
     try:
         wait_ready(port)
+        if policy == "ray":
+            time.sleep(3.0)   # let every replica finish loading
         url = f"http://127.0.0.1:{port}"
         asyncio.run(run_trace(url, warm))
         time.sleep(1.0)
@@ -91,7 +99,7 @@ def run_one(policy, cores, limit, over, wl, rep, outdir, port=8080, warm_s=6.0, 
     finally:
         srv.send_signal(signal.SIGINT)
         try:
-            srv.wait(10)
+            srv.wait(40 if policy == "ray" else 10)
         except subprocess.TimeoutExpired:
             srv.kill()
     os.makedirs(outdir, exist_ok=True)

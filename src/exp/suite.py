@@ -57,6 +57,14 @@ ABLATE = [("slo", "slo", 0, {}), ("slo_nopred", "slo_nopred", 0, {}), ("slo_fifo
 COLAB = os.environ.get("CE_COLAB") == "1"   # small-machine mode: 1 worker core, rates x0.5
 
 
+E7 = [("edf_predexp", "edf_predexp", 0), ("sjf_predexp", "sjf_predexp", 0), ("fifo_predexp", "fifo_predexp", 0),
+      ("slo", "slo", 0), ("fixed6", "fixed", 6), ("fixed8", "fixed", 8), ("edf_drop", "edf_drop", 0), ("sync", "sync", 0)]
+
+E8 = [("edf_predexp", "edf_predexp", 0), ("sjf_predexp", "sjf_predexp", 0), ("slo", "slo", 0),
+      ("fixed6", "fixed", 6), ("fixed8", "fixed", 8), ("sync", "sync", 0),
+      ("ray_q4", "ray", 4), ("ray_q8", "ray", 8), ("ray_q16", "ray", 16)]
+
+
 def jobs(exp, reps):
     out = _jobs(exp, reps)
     sc = float(os.environ.get("CE_RATE_SCALE", "1"))
@@ -106,6 +114,40 @@ def _jobs(exp, reps):
                 for rep in range(reps):
                     out.append((exp, lab, pol, 2, lim, over,
                                 dict(duration=DUR, rate=rate, mix=HEAVY, process=proc, burst=burst, seed=66), rep))
+    elif exp == "E7":    # docs/04-protocol-e7.md: queue order x deadline floor, unused seeds
+        only = os.environ.get("CE_WL")   # poisson | mmpp: split the grid over two jobs
+        for floor in (4, 8, 16, 32):
+            for rate, burst, proc, seed in ((1000, 1, "poisson", 101), (700, 4, "mmpp", 102)):
+                if only and proc != only:
+                    continue
+                for lab, pol, lim in E7:
+                    for rep in range(reps):
+                        out.append((exp, lab, pol, 2, lim, {},
+                                    dict(duration=DUR, rate=rate, mix=HEAVY, process=proc, burst=burst, seed=seed,
+                                         min_deadline_ms=floor, count_tol=0.03), rep))
+    elif exp == "E8":    # docs/05-protocol-e8.md: real arrival times; stock Ray Serve as external baseline
+        for floor in (8, 32):
+            for rate in (400, 700, 1000):
+                for lab, pol, lim in E8:
+                    for rep in range(reps):
+                        out.append((exp, lab, pol, 2, lim, {},
+                                    dict(duration=DUR, rate=rate, mix=HEAVY, process="replay", seed=201,
+                                         min_deadline_ms=floor), rep))
+    elif exp == "E9":    # docs/06-protocol-e9-e10.md: E8 Ray rerun with default proxy, plus anchors
+        for floor in (8, 32):
+            for rate in (100, 400, 700, 1000):
+                for lab, pol, lim in [e for e in E8 if e[1] == "ray" or e[0] in ("sjf_predexp", "fixed8")]:
+                    for rep in range(reps):
+                        out.append((exp, lab, pol, 2, lim, {},
+                                    dict(duration=DUR, rate=rate, mix=HEAVY, process="replay", seed=201,
+                                         min_deadline_ms=floor), rep))
+    elif exp == "E10":   # which parts of shortest-job-first matter
+        for rate, burst, proc, seed in ((1000, 1, "poisson", 101), (700, 4, "mmpp", 102)):
+            for lab in ("sjf_predexp", "sjf_noexp", "sjf_model"):
+                for rep in range(reps):
+                    out.append((exp, lab, lab, 2, 0, {},
+                                dict(duration=DUR, rate=rate, mix=HEAVY, process=proc, burst=burst, seed=seed,
+                                     min_deadline_ms=8, count_tol=0.03), rep))
     elif exp == "E5":    # confirmatory (pre-specified): slo vs best static limit, fresh seeds, n=10
         keep = ("sync", "fixed8", "fixed16", "slo")
         for lab, pol, lim, over in BASELINES:
@@ -125,9 +167,11 @@ def main():
     a = ap.parse_args()
     js = jobs(a.exp, a.reps)
     # interleave repetitions so drift (thermal etc.) is spread across policies
-    js.sort(key=lambda j: (j[7], j[6]["rate"], j[6].get("burst", 1), j[1]))
+    js.sort(key=lambda j: (j[7], j[6]["rate"], j[6].get("burst", 1), j[6].get("min_deadline_ms", 0), j[1]))
     for i, (exp, lab, pol, cores, lim, over, wl, rep) in enumerate(js):
         outdir = f"results/raw/{exp}"
+        if "min_deadline_ms" in wl:
+            outdir += f"/f{wl['min_deadline_ms']:g}"
         pat = f"{outdir}/{lab}_{pol}_L{lim}_r{wl['rate']:g}_b{wl.get('burst', 1):g}_c{cores}_rep{rep}.json"
         if os.path.exists(pat):
             continue

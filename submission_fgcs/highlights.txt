@@ -1,5 +1,5 @@
-Deadline-aware serving lifts SLO-met requests by 5-7 points over the best fixed limit
-EDF plus cost-model expiry of hopeless requests carries the gain
-Deadline dropping without a cost model is worse than a fixed concurrency limit
-Core-budgeted thread selection gave no benefit and cost about 470 MB of memory
-665 pinned-core Linux runs with a multi-process open-loop load generator
+Shortest-job-first with dropping met 0.88-0.89 of deadlines; a fixed limit, 0.71
+It stayed ahead at all four deadline floors and under trace-based arrivals
+The gain costs the most expensive requests, which fare far worse than with a limit
+Deadline ordering, the pre-specified method, lost to shortest-job-first in every cell
+Admission control and thread allocation added nothing once misses were dropped
