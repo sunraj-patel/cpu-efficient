@@ -120,6 +120,26 @@ def tab_e8():
     write("e8", "rrrrrrrr", "Floor (ms) & req/s & SJF+drop & EDF+drop & Full & $L{=}6$ & $L{=}8$ & Sync", rows)
 
 
+def tab_e10():
+    r = pd.read_csv("results/e10/runs.csv")
+    s = pd.read_csv("results/e10/starve.csv")
+    s = s[(s.group == "decile") & (s.key.astype(str) == "9")]
+    rows = []
+    for lab, name in (("sjf_predexp", "SJF + drop"), ("sjf_noexp", "without dropping"),
+                      ("sjf_model", "per-model mean cost")):
+        cells = [name]
+        for wl in WL:
+            g = r[(r.wl == wl) & (r.label == lab)]
+            top = s[(s.wl == wl) & (s.label == lab)].met.mean()
+            p99 = g.p99_ms.mean()
+            cells += [f"{g['all'].mean():.3f}", f"{g.macro.mean():.3f}", f"{top:.2f}",
+                      f"{p99 / 1000:.1f}\\,s" if p99 > 1000 else f"{p99:.0f}\\,ms"]
+        rows.append(cells)
+    write("e10", "lrrrrrrrr",
+          " & \\multicolumn{4}{c}{Poisson} & \\multicolumn{4}{c}{Bursty} \\\\\n"
+          "Variant & All & Models & Top & P99 & All & Models & Top & P99", rows)
+
+
 def tab_models():
     one = json.load(open("results/e7/profile_frozen.json"))
     four = json.load(open("results/e7/profile_4cpu.json"))
@@ -138,4 +158,4 @@ def tab_models():
 
 
 if __name__ == "__main__":
-    fig_floor(); fig_cost(); tab_main(); tab_models_met(); tab_e8(); tab_models()
+    fig_floor(); fig_cost(); tab_main(); tab_models_met(); tab_e8(); tab_e10(); tab_models()

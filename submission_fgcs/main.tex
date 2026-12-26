@@ -84,6 +84,13 @@ Table~\ref{tab:permodel} shows the same results by model. SJF+drop was ahead on 
 \caption{Fraction met by model, 8\,ms floor.}\label{tab:permodel}
 \end{table*}
 
+\subsection{Which parts of the method matter}
+\begin{table*}[!t]\centering\small
+\input{tables/e10.tex}
+\caption{Parts of SJF+drop, 8\,ms floor, ten paired repetitions. ``Top'' is the fraction met in the most expensive predicted-cost decile.}\label{tab:parts}
+\end{table*}
+After the main runs we added an exploratory experiment that removes one part of the method at a time (Table~\ref{tab:parts}). Without dropping, shortest-job-first met 0.05 fewer deadlines overall, in all ten repetitions of both workloads (unadjusted $p=0.002$). Expensive requests then waited behind cheaper ones and were still served, so the most expensive decile fell to 0.10 and 0.17 and the served 99th-percentile latency rose to seconds. Predicting one mean cost per model, ignoring input size, lost 0.09--0.10 overall. It also protected the most expensive decile (0.84 and 0.82), because long transformer inputs were no longer pushed behind short ones, but the transformer as a whole then fell from 0.81 and 0.79 to 0.45 and 0.44. Both parts contribute, and the size estimate is what moves service from expensive inputs to cheap ones.
+
 \subsection{Trace arrivals}
 \begin{table*}[!t]\centering\small
 \input{tables/e8.tex}

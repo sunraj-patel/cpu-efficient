@@ -13,6 +13,7 @@ Many organisations serve machine-learning models on a few CPU cores, where a ser
 \begin{itemize}
 \item Ordering by shortest predicted service time and dropping predicted misses met 0.89 (Poisson) and 0.88 (bursty) of deadlines, against 0.71 for the better fixed concurrency limit, in ten paired repetitions each.
 \item The lead held at deadline floors from 4 to 32~ms and under arrivals following a time-compressed public trace.
+\item Both parts matter: without dropping, the fraction met fell to 0.84--0.85, and without the input-size term in the predictor to 0.79--0.80.
 \item It is paid for by the most expensive tenth of requests, which met 0.36--0.44 of deadlines against 0.74--0.75 with a fixed limit.
 \item Our pre-specified method, earliest-deadline-first, lost to shortest-job-first, and we report it that way.
 \end{itemize}
